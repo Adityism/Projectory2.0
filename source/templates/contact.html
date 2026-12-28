@@ -1,0 +1,32 @@
+<div class="enquiry">
+<form method="post" enctype="multipart/form-data" id="enquiry">{% csrf_token %}{{form.company_url}}
+  {{form.non_field_errors}}
+  <div class="fields">
+    <label>Your name{{form.name}}{{form.name.errors}}</label>
+    <label>Email address{{form.email}}{{form.email.errors}}</label>
+  </div>
+  <label>{{form.brief.label}}{{form.brief}}{{form.brief.errors}}</label>
+  <details {% if form.errors %}open{% endif %}>
+    <summary>Project details <small>Optional</small></summary>
+    <fieldset><legend>What can we help with?</legend>{{form.services.errors}}{{form.services}}</fieldset>
+    <div class="fields">
+      <label>Company{{form.company}}{{form.company.errors}}</label>
+      <label>Country{{form.country}}{{form.country.errors}}</label>
+      <label>Website{{form.website}}{{form.website.errors}}</label>
+      <label>Preferred timeline{{form.timeline}}{{form.timeline.errors}}</label>
+    </div>
+    <label>Link to a brief{{form.attachment}}{{form.attachment.errors}}</label>
+    {% if not exporting %}<label>Attach a PDF up to 4 MB{{form.document}}{{form.document.errors}}</label>{% endif %}
+  </details>
+  <details id="meeting" {% if form.slot.errors or form.phone.errors or form.phone.value or form.slot.value %}open{% endif %}>
+    <summary>Arrange a call <small>Optional</small></summary>
+    {{form.slot.errors}}
+    {% if form.fields.slot.queryset %}<label>Choose a 30-minute slot (India time){{form.slot}}</label>{% else %}<p>Include a convenient time and your time zone in the brief. We’ll check availability and confirm with you.</p>{% endif %}
+    <label>Phone with country code{{form.phone}}{{form.phone.errors}}</label>
+    {% if calendar %}<a class="link" href="{{calendar}}">Open booking calendar ↗</a>{% endif %}
+  </details>
+  <label class="consent">{{form.consent}}<span>{{form.consent.label}} <a href="/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>{{form.consent.errors}}
+  <button class="btn">Send enquiry</button>
+</form>
+<aside><h3>Prefer to talk?</h3><a href="tel:+919027107868">+91 90271 07868</a><a class="link" href="mailto:contact@projectory.in">contact@projectory.in</a><a class="link" href="https://wa.me/919027107868">WhatsApp ↗</a></aside>
+</div>

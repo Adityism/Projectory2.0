@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /thank-you/
+Sitemap: https://www.projectorylabs.in/sitemap.xml

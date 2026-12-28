@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block main %}
+{% if section == 'home' %}{% include 'home.html' %}
+{% elif entry %}
+<article class="detail">
+<a class="kicker" href="/{{section}}/">← {{section|title}} &nbsp; / &nbsp; {{entry.category}}</a>
+<h1>{{entry.title}}</h1><p class="lead">{{entry.summary}}</p>
+{% if section == 'labs' %}{% include 'tool.html' %}
+{% else %}
+{% if section == 'work' %}
+<p class="note">{{entry.attribution}}</p>
+{% if entry.cover %}
+<div class="viewer" data-index="0">
+<button class="zoom" aria-label="Enlarge screenshot"><img src="{{entry.cover.src}}" alt="{{entry.cover.alt}}"></button>
+<div class="between"><span id="counter">{{entry.cover.alt}}</span>
+{% if entry.shots.count > 1 %}<div class="buttons"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div>{% endif %}</div>
+<div id="thumbs">{% for s in entry.shots.all %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img src="{{s.src}}" alt="{{s.alt}}"></button>{% endfor %}</div>
+<dialog id="lightbox"><form method="dialog"><button aria-label="Close image">Close ×</button></form><img alt="Expanded screenshot"></dialog>
+</div>{% endif %}
+{% endif %}
+{% if section == 'services' %}{% include 'example.html' %}{% endif %}
+<div class="reading">
+<aside>{% if section == 'work' %}{% if entry.stack %}<div><b>Built with</b><p class="tech">{{entry.stack}}</p></div>{% endif %}{% if entry.repo %}<a class="link" href="{{entry.repo}}">View source {% include 'arrow.html' %}</a>{% endif %}{% if entry.link %}<a class="link" href="{{entry.link}}">Open project {% include 'arrow.html' %}</a>{% endif %}{% for s in links %}<a href="{{s.get_absolute_url}}">{{s.title}}</a>{% endfor %}{% endif %}
+<a href="/contact/?interest={{entry.title|urlencode}}" class="btn">Start a project</a></aside>
+<div>{% for label,text in entry.blocks %}{% if section == 'services' and forloop.last %}<details><summary>{{label}}</summary><p>{{text}}</p></details>{% else %}<h2>{{label}}</h2><p>{{text|linebreaksbr}}</p>{% endif %}{% endfor %}</div>
+</div>
+{% if related %}<div class="section"><span class="kicker">Related {{related.section}}</span>{% if related.section == 'work' %}<div class="related-work">{% include 'project.html' with item=related %}</div>{% else %}<a class="inline" href="{{related.get_absolute_url}}">{{related.title}}</a>{% endif %}</div>{% endif %}
+{% endif %}
+{% with item=entry.next_entry %}{% if item %}<a class="section between more" href="{{item.get_absolute_url}}"><span>Up next</span><h3>{{item.title}}</h3></a>{% endif %}{% endwith %}
+</article>
+{% else %}
+<section class="intro"><h1>{{title}}</h1><p>{{description}}</p></section>
+{% if section == 'work' or section == 'insights' or section == 'services' or section == 'labs' %}
+{% if section != "labs" %}<div id="filters"><button aria-pressed="true">All</button></div>{% endif %}
+{% if section == 'work' %}<div class="gallery">{% for item in items %}{% include 'project.html' with first=forloop.first %}{% endfor %}</div>
+{% else %}{% include "rows.html" %}{% endif %}
+{% elif section == 'contact' %}{% include 'contact.html' %}
+{% elif section == 'thank-you' %}<p class="lead">Reference #{{receipt.id}}. {% if receipt.slot %}Your call is booked for {{receipt.slot}}. We’ll call the number you provided.{% else %}Our team will review your brief and contact you directly.{% endif %}</p><a href="/" class="link">Back to home</a>
+{% elif section == 'about' %}
+<div class="split section"><h2>How we work</h2><div class="steps">{% include 'process.html' %}</div></div>
+<div class="split section"><h2>Our team</h2><div><p>Designers map the customer journey and shape the interface. Engineers build the application and connect it to your business systems. Our growth specialists follow what happens after launch, from a search query to a qualified enquiry.</p><p>Each engagement starts with a point of contact, a shared brief and a review schedule that works across time zones.</p><a href="/contact/" class="link">Talk to our team</a></div></div>
+{% include 'rows.html' with items=team %}
+<div class="section split"><div><h2>What we check before launch</h2><p>Our project review records the repository revision, the screens we checked and what those screens can actually prove.</p><a class="link" href="/work/">Explore the work</a></div>
+<div class="review-sheet"><h3>Agra Diesel</h3><p>Review of revision fe3587d662fd</p><dl><dt>Design</dt><dd>Can a phone user find the repair service and city at a glance?</dd><dt>Engineering</dt><dd>Check the call link, WhatsApp destination and service gallery.</dd><dt>Growth</dt><dd>Track call taps separately from confirmed repair enquiries.</dd></dl></div></div>
+{% elif section == 'privacy' %}
+<div class="prose"><h2>Enquiries</h2><p>Projectory Labs uses the information you submit to respond to your request, arrange calls and manage follow-up. Authorised staff can access your details. Hosting and email providers may process them to operate these services. Please avoid sensitive information or confidential attachments.</p>
+<h2>Website services</h2><p>Formspree processes enquiries submitted on this site, including any links you choose to share. We use Google Analytics to understand how visitors use our public pages. It can use cookies and browser identifiers. We exclude enquiry details and URL parameters from our page tracking. Our hosting providers may keep technical logs to operate and secure the site.</p>
+<h2>Tools and external sites</h2><p>The Labs tools process your inputs in your browser. External sites such as WhatsApp and GitHub apply their own policies.</p>
+<h2>Retention and requests</h2><p>We keep enquiries while needed for discussions, delivery and applicable legal obligations. To request access, correction or deletion, contact us at <a href="tel:+919027107868">+91 90271 07868</a>.</p></div>
+{% elif section == 'terms' %}
+<div class="prose"><h2>Using this site</h2><p>You may use our public tools for planning. Results are estimates based on your inputs. Verify them before making commitments. Please use only material you have permission to analyse.</p><h2>Work and ownership</h2><p>Project pages document technical work and research. Product names and trademarks belong to their respective owners. References do not imply endorsement. Source code is subject to the terms of each repository.</p><h2>Engagements</h2><p>Sending an enquiry creates no obligation to buy. Our service terms follow below. Contact Projectory Labs at +91 90271 07868 with questions.</p>{% include 'service-terms.html' %}</div>
+{% endif %}{% endif %}
+{% endblock %}

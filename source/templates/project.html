@@ -1,0 +1,12 @@
+<a class="project" data-filter="{{item.category}}" href="{{item.get_absolute_url}}">
+  <div class="mat m-{{item.slug}}">
+    {% if item.slug == 'agra-diesel' and item.cover.asset == 'agra.webp' %}
+      <img loading="lazy" src="/static/work/agra3.webp" alt="Agra Diesel’s mobile repair page with tap-to-call">
+    {% elif item.slug == 'amazon-listing-optimizer' and item.cover.asset == 'HISTORY.webp' %}
+      <img loading="lazy" src="/static/work/HOME2.webp" alt="An original listing and the proposed revision">
+    {% elif item.cover %}<img {% if not first %}loading="lazy"{% endif %} src="{{item.cover.src}}" alt="{{item.cover.alt}}">
+    {% else %}<span>{{item.title}}</span>{% endif %}
+  </div>
+  <div class="between"><h3>{{item.title}}</h3><span>{{item.category}}</span></div>
+  <p>{{item.summary}}</p>
+</a>

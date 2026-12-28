@@ -1,0 +1,7 @@
+{% regroup nav_services by category as groups %}
+<div class="list">
+{% for group in groups %}
+<details {% if first and forloop.first %}open{% endif %}>
+<summary><span>{{group.grouper}}</span><span>{% if group.grouper == "Design" %}Identity, websites and product experiences{% elif group.grouper == "Engineering" %}Software, mobile apps and online stores{% elif group.grouper == "Growth" %}SEO, content strategy and conversion{% else %}AI assistants, CRM and social publishing{% endif %}</span></summary>
+<div>{% for item in group.list %}<a class="inline" href="{{item.get_absolute_url}}">{{item.title}}</a>{% endfor %}</div>
+</details>{% endfor %}</div>

@@ -1,0 +1,35 @@
+<div class="workbench">
+<form id="tool" class="mini" data-tool="{{entry.slug}}">
+{% if entry.slug == 'content-planner' %}
+<label>Product or service<input required maxlength="80" name="offer"></label>
+<label>One concrete detail<input name="detail" required maxlength="150"></label>
+<label>Voice<select name="voice"><option>Conversational</option><option>Direct</option><option>Formal</option></select></label>
+<label>Action for readers<input name="action" maxlength="85" value="Message us for details." required></label>
+<button class="btn">Draft three posts</button>
+{% elif entry.slug == 'savings' %}
+<label>Currency<select name="currency"><option>INR</option><option>USD</option><option>GBP</option><option>EUR</option></select></label>
+<label>People involved<input required type="number" name="people" min="1" max="100000" value="3"></label>
+<label>Hours per person each week<input required type="number" name="hours" min="0" max="168" step="any" value="5"></label>
+<label>Hourly cost<input required type="number" name="rate" min="0" max="100000000" step="any" value="500"></label>
+<label>Share automated (%)<input required type="number" name="share" min="0" max="100" value="60"></label>
+<label>Weekly review hours across the team<input required type="number" name="review" min="0" max="100000" step="any" value="1"></label>
+<label>Monthly running cost<input required type="number" name="fees" min="0" max="100000000" step="any" value="2000"></label>
+<label>One-time setup cost<input required type="number" name="setup" min="0" max="100000000" step="any" value="50000"></label>
+<button class="btn">Calculate</button>
+{% elif entry.slug == 'brief' %}
+<label>Company or project name<input name="project" required maxlength="150"></label>
+<label>Who will use it?<input required name="audience"></label>
+<label>What problem should it solve?<textarea required name="problem"></textarea></label>
+<label>Must-have features<textarea required name="scope"></textarea></label>
+<label>Success measure<input required name="measure"></label>
+<label>Timeline or constraints<input name="limits"></label>
+<button class="btn">Create brief</button>
+{% else %}
+<p>Open the page source in your browser and paste the HTML here, or choose a saved HTML file. This inspects the document only. It cannot measure network speed or verify every accessibility requirement.</p>
+<label>Choose a file (up to 2 MB)<input type="file" accept=".htm,.html,text/html" id="local"></label>
+<label>HTML source<textarea id="raw" required maxlength="2000000" placeholder="&lt;!doctype html&gt;…"></textarea></label>
+<button class="btn">Run check</button>
+{% endif %}
+</form>
+<div class="results"><h3>Results</h3><div id="result" aria-live="polite">Complete the fields to see your results here.</div><div hidden class="drops"><button id="download" class="sub">Download text ↓</button><button id="reset" class="sub">Clear</button></div></div></div>
+<p class="note">{{entry.body|linebreaksbr}}</p>

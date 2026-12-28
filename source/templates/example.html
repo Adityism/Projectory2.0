@@ -1,0 +1,15 @@
+{% if entry.slug == 'social-media-automation' %}
+<section class="example"><div><span class="kicker">Sample publishing workflow</span><h2>A repair shop’s Friday post</h2></div>
+<div class="steps">
+  <details open><summary>Draft in the shop’s voice</summary><p>“Need a part for your generator? Send us a photo of the engine plate so we can check the model before you travel.” The brief asks for a practical next step and rules out unverified stock promises.</p></details>
+  <details><summary>Review and schedule</summary><p>The service manager checks the part, photo rights and call to action. Once approved, the scheduler queues the post for Friday at 10 am IST. Editing the draft reopens approval.</p></details>
+  <details><summary>Handle a failed post</summary><p>If the account connection expires, pause the post and alert its owner. Check the platform for a published copy before reconnecting and retrying.</p></details>
+  <a class="link" href="/labs/content-planner/">Draft three posts in Labs</a>
+</div></section>
+{% elif entry.slug == 'seo' or entry.slug == 'local-seo' %}
+<section class="example"><div><span class="kicker">Example search</span><h2>“Generator repair in Agra”</h2></div>
+<div><p>Someone looking for a repair needs to confirm the location, find the service and call the workshop. The Agra Diesel page names the city and service in its main heading, with “Call Now” directly below.</p><a class="link" href="/static/work/agra3.webp">Inspect the mobile page</a></div></section>
+{% elif entry.slug == 'whatsapp' or entry.slug == 'crm' %}
+<section class="example"><div><span class="kicker">Example enquiry</span><h2>“Can you service this model?”</h2></div>
+<div><p>A customer shares a serial number. The system attaches it to the open request, assigns a technician and waits for confirmation. If two records match, a team member chooses the right one before a reply goes out.</p><a href="/insights/crm-handoff/" class="link">Read about enquiry handoffs</a></div></section>
+{% endif %}

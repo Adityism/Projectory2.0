@@ -1,0 +1,8 @@
+{% if see_leads %}
+<div class="module"><h2>Enquiries</h2>
+<table><tr><th><a href="/admin/studio/lead/?status__exact=New">New enquiries</a></th><td>{{ open_count }}</td></tr>
+<tr><th><a href="/admin/studio/lead/">Follow-ups due</a></th><td>{{ follow }}</td></tr>
+{% for lead in appointments %}<tr><th><a href="/admin/studio/lead/{{lead.pk}}/change/">{{lead.name}}</a></th><td>{{lead.slot}}</td></tr>{% endfor %}</table>
+</div>{% endif %}
+{% if pending != None %}<div class="module"><h2>Delivery</h2><p><a href="/admin/studio/notice/">{{pending}} pending notifications</a>{% if not can_notify %} · Email transport is off. Check enquiries here.{% endif %}</p></div>{% endif %}
+{% if pages %}<div class="module"><h2>Most viewed · Last seven days</h2><table>{% for row in pages %}<tr><th>{{row.path}}</th><td>{{row.total}}</td></tr>{% endfor %}</table></div>{% endif %}

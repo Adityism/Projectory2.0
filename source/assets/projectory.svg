@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 196 54" fill="#0a0a0a">
+<title>Projectory</title>
+<g fill-rule="evenodd">
+<path d="M1 16h8c10.2 0 10.2 14 0 14H5.5v7.6H1zm4.5 4v6H9c4.1 0 4.1-6 0-6Z"/>
+<path id="r" d="M20 16h7.7c9 0 10 11.2 3 13l7.2 8.6h-5.7l-6.6-8.2h-1.1v8.2H20zm4.5 4v5.7h3c4.1 0 4.1-5.7 0-5.7Z"/>
+<path id="o" d="M38.8 26.8a11 11 0 1 0 22 0 11 11 0 1 0-22 0m4.65 0a6.35 6.8 0 1 0 12.7 0 6.35 6.8 0 1 0-12.7 0"/>
+<path d="M79 16h12.4v4h-8v4.7h7.3v4h-7.3v4.9h8v4H79zM113 17.3l-1.8 3.8c-5-2.7-11.7-.8-11.7 5.7s6.7 8.5 11.7 5.7l1.8 3.8c-7.4 4.2-18.3.2-18.3-9.5s10.9-13.7 18.3-9.5zM115 16h15v4h-5.25v17.6h-4.5V20H115z"/>
+<use href="#o" x="93"/><use href="#r" x="138"/>
+<path d="M175.2 16h5.5l4.9 8.5 4.9-8.5h5.5l-8.2 13.1v8.5h-4.5v-8.5Z"/>
+</g>
+<g fill="none" stroke="#0a0a0a" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<path stroke-dasharray="6.5 5.6" d="M21 43C44 54 68.8 58 68.8 27V9"/>
+<path d="M62 10l6.8-8.2 6.8 8.2"/>
+</g></svg>

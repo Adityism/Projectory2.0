@@ -1,0 +1,34 @@
+<section class="hero">
+  <h1>We build what’s next<br>for your business.<svg viewBox="0 0 112 82" class="route" aria-hidden="true"><path d="M7 69C54 76 89 54 94 11" fill="none" stroke="currentColor" stroke-width="6.4" stroke-dasharray="12 8"/><path d="M76 25 95 7l13 23" fill="none" stroke="currentColor" stroke-width="6.4"/></svg></h1>
+  <div><p>We design brands and websites, build custom software, improve search visibility and automate follow-ups and social posts.</p>
+  <a class="btn" href="/contact/">Start a project</a></div>
+</section>
+{% if feature or work %}
+<section id="selected">
+  <div class="sectionbar between"><h2>Selected work</h2><a class="link" href="/work/">View all work ({{work_count}})</a></div>
+  {% if feature %}{% include "recall.html" %}{% endif %}
+</section>
+{% endif %}
+<section class="section capabilities">
+  <div class="between titleline"><h2>What we do</h2><a class="link" href="/services/">All services</a></div>
+  {% include 'services.html' %}
+</section>
+{% if work %}
+<section class="section further">
+  <div class="between titleline"><h2>More work</h2><a class="link" href="/work/">Project index</a></div>
+  <div class="gallery">{% for item in work %}{% include "project.html" %}{% endfor %}</div>
+</section>
+{% endif %}
+<section class="section studio-note">
+  <div><h2>Inside Projectory</h2><a class="link" href="/about/">How we work</a></div>
+  <div>
+    <h3>Draft three posts for next week.</h3>
+    <p>Bring one offer and a detail your customers care about. Choose a tone and edit your drafts for Monday, Wednesday and Friday. Nothing goes live.</p>
+    <a href="/labs/content-planner/" class="link">Try the content planner</a>
+    <a href="/services/social-media-automation/" class="link">Explore publishing automation</a>
+  </div>
+</section>
+{% for q in quotes %}<figure class="section quote"><blockquote>“{{q.quote}}”</blockquote><figcaption>{{q.name}} · {{q.role}}</figcaption></figure>{% endfor %}
+{% if articles %}
+<section class="section"><div class="between titleline"><h2>Insights</h2><a class="link" href="/insights/">All articles</a></div>{% include 'rows.html' with items=articles %}</section>
+{% endif %}

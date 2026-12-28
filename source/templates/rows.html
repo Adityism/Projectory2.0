@@ -1,0 +1,1 @@
+<div class="rows">{% for item in items %}<a href="{{item.get_absolute_url}}" class="row" data-filter="{{item.category}}"><span>{{item.category}}</span><div><h3>{{item.title}}</h3><p>{{item.summary}}</p></div></a>{% endfor %}</div>

@@ -11,3 +11,4 @@ p{overflow-wrap:anywhere}output{display:block}a{color:inherit}img{max-width:100%
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 body{--accent:#2546cc;--bg:#e7ebfa}header{background:white}header b,output{color:var(--accent)}.grid{padding:4% 8%;gap:10%}.panel{border-radius:.2em;box-shadow:0 1.6em 4em #35366920;border-top:.5em solid var(--accent);gap:1.7em}label{flex:1;font-size:.92em}input,select{background:#ffffffab;border-color:#1c358222}output{font-size:2.6em;font-weight:650;letter-spacing:-.06em;overflow-wrap:anywhere}p{max-width:100%}.line p{max-width:58%}
 @media(max-width:680px){.grid{padding:7% 4%;gap:2em}}@media print{body{background:white}header,.grid>div,.action{display:none}.grid{display:block}.panel{box-shadow:none}}
+.featured header{display:none}

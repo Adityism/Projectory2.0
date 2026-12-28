@@ -40,8 +40,8 @@ class Entry(m.Model):
     @property
     def artwork(self):
         return {"brand-voice":"edits", "custom-or-off-the-shelf":"deskwork",
-                "local-search":"city", "recall-policy":"index",
-                "crm-handoff":"sales", "listing-review":"catalogue"}.get(self.slug, "desk")
+                "local-search":"garage", "recall-policy":"records",
+                "crm-handoff":"pipeline", "listing-review":"catalogue"}.get(self.slug, "desk")
 
     @property
     def blocks(self):

@@ -12,7 +12,7 @@
 {% include "workspace.html" with product=entry %}<h2 class="screens">Screen gallery</h2>
 {% endif %}
 {% if entry.cover %}
-<div class="viewer" data-index="0">
+<div class="viewer f-{{entry.slug}}" data-index="0">
 <button class="zoom" aria-label="Enlarge screenshot"><img src="{{entry.cover.src}}" alt="{{entry.cover.alt}}"></button>
 <div class="between"><span id="counter">{{entry.cover.alt}}</span>
 {% if entry.shots.count > 1 %}<div class="buttons"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div>{% endif %}</div>

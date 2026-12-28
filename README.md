@@ -49,3 +49,8 @@ Additional photography from Unsplash under https://unsplash.com/license
 - index https://images.unsplash.com/photo-1516979187457-637abb4f9353
 - sales https://images.unsplash.com/photo-1497366858526-0766cadbe8fa
 - catalogue https://images.unsplash.com/photo-1502920917128-1aa500764cbd
+- pipeline https://images.unsplash.com/photo-1531403009284-440f080d1e12
+- garage https://images.unsplash.com/photo-1486262715619-67b85e0b08d3
+- records https://images.unsplash.com/photo-1562654501-a0ccc0fc3fb1
+- review https://images.unsplash.com/photo-1517245386807-bb43f82c33c4
+- studio https://images.unsplash.com/photo-1524758631624-e2822e304c36

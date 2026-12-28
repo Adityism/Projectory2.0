@@ -48,3 +48,21 @@ small{font-size:11px}
 .row{gap:.4em}
 }
 @media(min-width:360px) and (max-width:680px){.actions{flex-direction:row}input{width:43%}}
+
+body{--bg:#103c33;--ink:#fff;--accent:#c3f49d;background-image:none}
+b.brand,small,em{color:#c3f49d}
+.panel{color:#103c33;box-shadow:0 8px 20px #012c235c}
+.panel small{color:#32614f}
+.panel img{aspect-ratio:1.95}
+.panel button{border-color:#679186}
+.action,#export{color:#103c33}
+.featured section>.row:first-child{display:none}
+.featured h1{font-size:4.2vw}
+p{color:#ddeee7}
+#days button{color:#103c33}
+#days [aria-pressed=true]{background:#c3f49d;color:#103c33}
+@media(max-width:680px){
+ .featured h1{font-size:9.1vw}
+ section{padding:5%}
+}
+button.action{color:#103c33}

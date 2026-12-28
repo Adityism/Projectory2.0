@@ -4,6 +4,7 @@ from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 import os, re, secrets, shutil
+from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parent
 ORIGIN = "https://www.projectorylabs.in"
@@ -64,6 +65,18 @@ def export(tmp):
             target.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(asset,target)
     shutil.copyfile(ROOT/"assets/favicon.ico",stage/"favicon.ico")
+    # Version matching iframe documents, their JS, and local visuals as one release.
+    # An older cached script must not attach itself to newer calendar markup.
+    digest = sha256()
+    for path in sorted((stage / "static").rglob("*")):
+        if path.is_file():
+            digest.update(path.relative_to(stage).as_posix().encode())
+            digest.update(path.read_bytes())
+    revision = "?v=" + digest.hexdigest()[:12]
+    local_assets = re.compile(r'((?:src|href)="(?!https?:)[^"?]+?\.(?:webp|css|js|png|svg|woff2|html))(?:\?v=[^"]*)?"')
+    for path in stage.rglob("*.html"):
+        html = local_assets.sub(lambda m: m[1] + revision + '"', path.read_text())
+        path.write_text(html.replace('data-revision=""', f'data-revision="{revision}"'))
     connections.close_all()
     shutil.copytree(stage,OUT,dirs_exist_ok=True)
     print(f"Exported {len(routes)} public routes, 404 and legacy terms")

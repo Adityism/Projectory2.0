@@ -56,9 +56,9 @@ class Website(TestCase):
 
     def test_home_feature(self):
         response = self.client.get("/")
-        self.assertContains(response, 'href="/work/recall/"', count=1)
-        Entry.objects.filter(section="work", slug="recall").update(published=False)
-        self.assertNotContains(self.client.get("/"), 'href="/work/recall/"')
+        self.assertContains(response, 'href="/work/forward/"', count=1)
+        Entry.objects.filter(section="work", slug="forward").update(published=False)
+        self.assertNotContains(self.client.get("/"), 'href="/work/forward/"')
 
     def test_consent(self):
         for key, value in [

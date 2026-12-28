@@ -30,7 +30,7 @@
 {% if schema %}<script type="application/ld+json">{{schema|safe}}</script>{% endif %}
 {% if entry and section == 'labs' %}<script src="/static/tools.js" defer></script>{% endif %}
 </head>
-<body data-page="{{section}}">
+<body data-page="{{section}}" data-revision="">
 <svg class="sprite" aria-hidden="true"><symbol id="arr" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" fill="none" stroke="currentColor" stroke-width="1.7"/></symbol></svg>
 <a href="#main" class="skip">Skip to content</a>
 <header id="header"><div class="bound head">

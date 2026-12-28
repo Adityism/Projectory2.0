@@ -16,10 +16,12 @@ const posts=data.map(([channel,caption,time,alt],i)=>{
  document.querySelector('#days').append(tab)
  const el=document.createElement('article')
  el.className='panel stack'
- el.innerHTML='<div class="row"><small></small><b></b></div><img src="scene'+i+'.webp" alt=""><textarea rows="3" maxlength="240" required></textarea><div class="actions"><input type="time" required><button></button></div>'
+ el.innerHTML='<div class="row"><small></small><b></b></div><img alt=""><textarea rows="3" maxlength="240" required></textarea><div class="actions"><input type="time" required><button></button></div>'
  el.querySelector('small').textContent=label
  el.querySelector('b').textContent=channel
- el.querySelector('img').alt=alt
+ const image=el.querySelector('img')
+ image.src='scene'+i+'.webp'+location.search
+ image.alt=alt
  const text=el.querySelector('textarea'), field=el.querySelector('input'), button=el.querySelector('button')
  text.setAttribute('aria-label',channel+' caption')
  field.setAttribute('aria-label',channel+' posting time IST')

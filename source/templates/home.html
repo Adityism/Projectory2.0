@@ -3,32 +3,39 @@
 <div><p>Projectory Labs builds online stores, custom software and automated workflows. We help customers find your business through SEO.</p>
 <a class="link" href="/contact/">Start a project {% include "arrow.html" %}</a></div>
 </section>
-<section class="showcase" aria-label="Selected work">
+<section class="showcase" aria-label="Selected work" aria-roledescription="carousel">
 <div class="between sectionbar"><h2>Selected work</h2><a href="/work/" class="link">View Work {% include "arrow.html" %}</a></div>
-<div class="switcher">
-<button aria-pressed="true" data-app="chronex">Social calendar</button>
-<button aria-pressed="false" data-app="freeframe">Photo review</button>
-<button aria-pressed="false" data-app="tallyo">Invoicing</button>
+<div class="show-window" data-current="chronex">
+<div class="slide-head">
+<div class="slide-info" aria-live="polite" aria-atomic="true"><b>Chronex</b><span>Social calendar</span></div>
+<div class="slide-controls"><span class="position">01 / 03</span>
+<button data-step="-1" aria-label="Previous project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8 8-8-8 8-8"/></svg></button>
+<button data-step="1" aria-label="Next project"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button></div>
 </div>
 <div class="lab-frame">
-<iframe title="Interactive Chronex calendar" src="/static/studies/chronex/index.html"></iframe>
-</div>
-<div class="between caption"><a class="link" href="/work/chronex/">Explore Chronex {% include "arrow.html" %}</a><button data-enlarge>Expand ↗</button></div>
+<iframe data-app="chronex" data-brand="Chronex" data-label="Social calendar" title="Interactive Chronex calendar" src="/static/studies/chronex/index.html"></iframe>
+<iframe data-app="freeframe" data-brand="FreeFrame" data-label="Photo review" title="Interactive FreeFrame photo review" data-src="/static/studies/freeframe/index.html" hidden></iframe>
+<iframe data-app="tallyo" data-brand="Tallyo" data-label="Invoicing" title="Interactive Tallyo invoice" data-src="/static/studies/tallyo/index.html" hidden></iframe>
+</div></div>
+<div class="between caption"><a class="link" href="/work/chronex/">Explore Chronex {% include "arrow.html" %}</a>
+<div class="marks"><button aria-label="Show Chronex" aria-pressed="true"></button><button aria-label="Show FreeFrame" aria-pressed="false"></button><button aria-label="Show Tallyo" aria-pressed="false"></button></div>
+<button data-enlarge>Expand ↗</button></div>
 </section>
-<section class="chapter"><div class="between titleline"><h2>What we do</h2><a href="/services/" class="link">All services {% include "arrow.html" %}</a></div>
+<section class="chapter service-track"><div class="service-pin">
+<div class="between titleline"><h2>What we do</h2><a href="/services/" class="link">All services {% include "arrow.html" %}</a></div>
 {% include "capabilities.html" %}
-</section>
+</div></section>
 <section class="chapter"><div class="between titleline"><h2>More work</h2><a class="link" href="/work/">View Work {% include "arrow.html" %}</a></div>
 <div class="moregrid">
-{% if website %}<section class="site-view">
-<div class="site-intro"><small>Website development &amp; local SEO</small><h3>{{website.title}}</h3>
-<p>Find a repair service, check the parts and reach the workshop from a phone.</p>
-<a class="link" href="{{website.get_absolute_url}}">Explore website {% include "arrow.html" %}</a></div>
-<div><div class="screen-select">{% for screen in website.shots.all %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{% cycle "Home" "Services" "Mobile" %}</button>{% endfor %}</div>
-<div class="web-screens">{% for screen in website.shots.all %}<img loading="lazy" src="{{screen.src}}" alt="{{screen.alt}}" {% if not forloop.first %}hidden{% endif %}>{% endfor %}</div></div>
-</section>{% endif %}
+{% if forward %}<div class="stage">
+<a class="scene scene-forward" href="{{forward.get_absolute_url}}">
+<img class="landscape" alt="" loading="lazy" src="/static/studies/forward/photo.webp">
+<div class="scene-title"><h3>Forward</h3><span>Outdoor retail · Trail kit</span></div>
+<img class="interface" alt="{{forward.cover.alt}}" src="{{forward.cover.src}}" loading="lazy">
+<span class="open-arrow">{% include "arrow.html" %}</span></a>
+<button class="flip" aria-pressed="false">Show interface</button>
+</div>{% endif %}
 {% for item in work %}{% include 'project.html' %}{% endfor %}</div>
-{% if preview %}<a class="research" href="{{preview.get_absolute_url}}"><span>Research</span> {{preview.title}} · Searching documents by date {% include "arrow.html" %}</a>{% endif %}
 </section>
 <section class="chapter"><div class="between titleline"><h2>Insights</h2><a class="link" href="/insights/">All articles {% include "arrow.html" %}</a></div>
 {% include 'journal.html' with items=articles %}</section>

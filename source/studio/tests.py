@@ -111,7 +111,7 @@ class Website(TestCase):
 
     def test_routes(self):
         call_command("seed")
-        self.assertEqual(Entry.objects.count(), 34)
+        self.assertEqual(Entry.objects.count(), 39)
         for x in Entry.objects.all():
             self.assertContains(self.client.get(x.get_absolute_url()), "<h1>")
         self.assertContains(self.client.get("/feed.xml"), "Insights")

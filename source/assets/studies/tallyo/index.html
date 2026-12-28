@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tallyo · Projectory Labs</title>
+<link rel="stylesheet" href="screen.css">
+<body class="tallyo"><main>
+<header><b>Tallyo</b><span>Invoice calculator</span><strong>Projectory Labs</strong></header>
+<section class="grid"><div class="stack"><small>New invoice &nbsp; / &nbsp; INR</small><h1>Project billing</h1>
+<label>Client<input maxlength="40" value="Field Supply"></label><label>Service<input maxlength="45" value="Storefront design"></label>
+<div class="row"><label>Days<input type="number" min="1" max="365" value="5"></label><label>Day rate (₹)<input type="number" min="0" max="999999" value="8000"></label></div>
+<label>Illustrative GST<select><option value=".18">18%</option><option value="0">0%</option><option value=".05">5%</option><option value=".12">12%</option></select></label></div>
+<article class="panel stack"><div class="row"><h2>Projectory Labs</h2><small>Draft 014</small></div><small>Invoice to</small><p id="client"></p><div class="line row"><p id="service"></p><span id="net"></span></div><div class="row"><span>GST</span><span id="tax"></span></div><div class="line"><small>Total due</small><output aria-live="polite"></output></div><button class="action">Print draft ↗</button></article></section>
+
+</main><script src="screen.js"></script></body></html>

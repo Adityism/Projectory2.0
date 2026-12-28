@@ -4,7 +4,7 @@ projects = [
         "bluarmor",
         "BluArmor",
         "Commerce",
-        "A rider promotion across the browser and the app.",
+        "One rewards campaign, two ways to sign in.",
         "bluarmor",
         "Archived campaign interface · 2025 · Source render",
         [
@@ -28,9 +28,9 @@ The desktop page pairs the helmet with eligibility details. On a phone, the offe
         "recall-agent-memory",
         "Research software · Original research interface",
         [
-            ("desktop", "Recall answers a question at two points in time"),
+            ("comparison", "Comparing policy search results side by side"),
             ("evidence", "Inspecting a policy record"),
-            ("comparison", "Comparing two runs"),
+            ("desktop", "Recall answers a question at two points in time"),
             ("benchmark", "Benchmark explorer"),
         ],
         """A newer email can contain an older rule
@@ -62,27 +62,6 @@ The city and repair service appear in the page title and main heading. Visitors 
 
 A practical measure of success
 A future review could pair search queries with call taps and actual repair enquiries. The captures document the interface and contact paths. No search position or sales outcome is claimed.""",
-    ),
-    (
-        "amazon-listing-optimizer",
-        "Amazon Listing Optimizer",
-        "Automation",
-        "A side-by-side editing desk for product listings.",
-        "Amazon-listing-optimizer",
-        "Product tool · Repository screenshots",
-        [
-            ("HISTORY", "Saved listing and suggested changes side by side"),
-            ("HOME1", "Entering a product identifier"),
-            ("HOME2", "Original copy beside a suggested revision"),
-        ],
-        """Give the editor both versions
-Replacing a listing with one click can introduce an unsupported specification. An editor needs the original title, features and description close at hand while considering a rewrite.
-
-From identifier to draft
-The app takes a product identifier, retrieves product information and generates suggestions with Gemini. The interface preserves the original text alongside the proposed revision. A reviewer can check the claims and choose what to keep.
-
-Keep a trail
-The history screen stores comparisons by product and time. The tool proposes edits. Publishing remains a separate decision for the merchant. This is an independent project with no Amazon endorsement.""",
     ),
     (
         "finlin",
@@ -238,7 +217,7 @@ services = [
         "Topic map, publishing calendar, sample briefs, editorial guidelines and a review schedule.",
         "Who approves technical claims?",
         "We nominate an internal subject expert and keep review status alongside each draft.",
-        "amazon-listing-optimizer",
+        "finlin",
     ),
     (
         "conversion",
@@ -316,7 +295,7 @@ services = [
 articles = [
     (
         "brand-voice",
-        "How to keep your voice when you automate social posts",
+        "What your editor keeps cutting",
         "Automation",
         "The most useful input for a publishing workflow is a record of what your editor changes.",
         """Keep the edits
@@ -334,7 +313,7 @@ Count how many posts the editor accepted on the first pass. Ask which correction
     ),
     (
         "custom-or-off-the-shelf",
-        "When does a spreadsheet deserve its own app?",
+        "Have you outgrown your spreadsheet?",
         "Engineering",
         "Follow one record across a workday before commissioning software.",
         """Watch a handoff
@@ -416,7 +395,7 @@ Separate claims from style
 Keep a reference sheet for the facts the merchant can support. If a product is described as water resistant, a suggestion to call it waterproof needs evidence. Reject the change until someone verifies the specification.
 
 Save each comparison
-The Amazon Listing Optimizer repository shows a history view tied to product identifiers. Keeping earlier drafts makes it easier to check why a phrase changed and restore useful details after a revision.
+Save the old and new copy against the same product identifier. Keeping earlier drafts makes it easier to check why a phrase changed and restore useful details after a revision.
 
 Measure carefully
 Record the publication date and changes to price, stock and promotions. A change in conversion during a sale cannot be attributed to the title alone.""",
@@ -428,7 +407,7 @@ tools = [
         "content-planner",
         "Social content planner",
         "Automation",
-        "Draft three posts for next week. Choose a tone, edit the captions and download them for review. Nothing is published.",
+        "Turn a product detail into editable social captions and export a weekly plan.",
     ),
     (
         "savings",

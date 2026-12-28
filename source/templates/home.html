@@ -1,34 +1,27 @@
-<section class="hero">
-  <h1>We build what’s next<br>for your business.<svg viewBox="0 0 112 82" class="route" aria-hidden="true"><path d="M7 69C54 76 89 54 94 11" fill="none" stroke="currentColor" stroke-width="6.4" stroke-dasharray="12 8"/><path d="M76 25 95 7l13 23" fill="none" stroke="currentColor" stroke-width="6.4"/></svg></h1>
-  <div><p>We design brands and websites, build custom software, improve search visibility and automate follow-ups and social posts.</p>
-  <a class="btn" href="/contact/">Start a project</a></div>
+<section class="mast">
+<h1>Websites, software<br>&amp; <em>automation.</em></h1>
+<div><p>We’re Projectory Labs. We design brands, build digital products and help customers find you through search.</p>
+<a class="link" href="/contact/">Start a project {% include "arrow.html" %}</a></div>
 </section>
-{% if feature or work %}
-<section id="selected">
-  <div class="sectionbar between"><h2>Selected work</h2><a class="link" href="/work/">View all work ({{work_count}})</a></div>
-  {% if feature %}{% include "recall.html" %}{% endif %}
+<section class="reel" aria-label="Selected work" aria-roledescription="carousel">
+<div class="between sectionbar"><h2>Selected work</h2><a href="/work/" class="link">View Work {% include "arrow.html" %}</a></div>
+<div class="stage">
+{% for item in highlights %}<a class="scene scene-{{item.slug}}" href="{{item.get_absolute_url}}" {% if not forloop.first %}hidden{% endif %}>
+<img class="landscape" alt="" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="/static/{% if item.slug == 'forward' %}studies/forward/photo{% elif item.slug == 'chronex' %}work/road{% else %}studies/freeframe/photo{% endif %}.webp">
+<div class="scene-title"><h3>{{item.title}}</h3><span>{% if item.slug == 'forward' %}Outdoor retail · Trail kit{% elif item.slug == 'chronex' %}Social publishing · Launch calendar{% else %}Creative review · Colour comparison{% endif %}</span></div>
+<img class="interface" alt="{{item.cover.alt}}" src="{{item.cover.src}}" loading="lazy">
+<span class="open-arrow">{% include "arrow.html" %}</span>
+</a>{% endfor %}
+<button class="flip" aria-pressed="false">Show interface</button>
+</div>
+<div class="transport"><span aria-live="polite" id="now">{{highlights.0.title}}</span><span class="small">Open-source adaptation</span><div class="marks">{% for item in highlights %}<button aria-label="Show {{item.title}}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div><button aria-label="Previous project" data-step="-1">←</button><button data-step="1" aria-label="Next project">→</button></div>
 </section>
-{% endif %}
-<section class="section capabilities">
-  <div class="between titleline"><h2>What we do</h2><a class="link" href="/services/">All services</a></div>
-  {% include 'services.html' %}
+<section class="chapter"><div class="between titleline"><h2>What we do</h2><a href="/services/" class="link">All services {% include "arrow.html" %}</a></div>
+{% include "capabilities.html" %}
 </section>
-{% if work %}
-<section class="section further">
-  <div class="between titleline"><h2>More work</h2><a class="link" href="/work/">Project index</a></div>
-  <div class="gallery">{% for item in work %}{% include "project.html" %}{% endfor %}</div>
+<section class="chapter"><div class="between titleline"><h2>More work</h2><a class="link" href="/work/">View Work {% include "arrow.html" %}</a></div>
+<div class="moregrid">{% for item in work %}{% include 'project.html' %}{% endfor %}</div>
+{% if preview %}<a class="research" href="{{preview.get_absolute_url}}"><span>Research</span> {{preview.title}} · Searching documents by date {% include "arrow.html" %}</a>{% endif %}
 </section>
-{% endif %}
-<section class="section studio-note">
-  <div><h2>Inside Projectory</h2><a class="link" href="/about/">How we work</a></div>
-  <div>
-    <h3>Draft three posts for next week.</h3>
-    <p>Bring one offer and a detail your customers care about. Choose a tone and edit your drafts for Monday, Wednesday and Friday. Nothing goes live.</p>
-    <a href="/labs/content-planner/" class="link">Try the content planner</a>
-    <a href="/services/social-media-automation/" class="link">Explore publishing automation</a>
-  </div>
-</section>
-{% for q in quotes %}<figure class="section quote"><blockquote>“{{q.quote}}”</blockquote><figcaption>{{q.name}} · {{q.role}}</figcaption></figure>{% endfor %}
-{% if articles %}
-<section class="section"><div class="between titleline"><h2>Insights</h2><a class="link" href="/insights/">All articles</a></div>{% include 'rows.html' with items=articles %}</section>
-{% endif %}
+<section class="chapter"><div class="between titleline"><h2>Insights</h2><a class="link" href="/insights/">All articles {% include "arrow.html" %}</a></div>
+{% include 'journal.html' with items=articles %}</section>

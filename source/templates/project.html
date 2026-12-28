@@ -1,12 +1,8 @@
-<a class="project" data-filter="{{item.category}}" href="{{item.get_absolute_url}}">
-  <div class="mat m-{{item.slug}}">
-    {% if item.slug == 'agra-diesel' and item.cover.asset == 'agra.webp' %}
-      <img loading="lazy" src="/static/work/agra3.webp" alt="Agra Diesel’s mobile repair page with tap-to-call">
-    {% elif item.slug == 'amazon-listing-optimizer' and item.cover.asset == 'HISTORY.webp' %}
-      <img loading="lazy" src="/static/work/HOME2.webp" alt="An original listing and the proposed revision">
-    {% elif item.cover %}<img {% if not first %}loading="lazy"{% endif %} src="{{item.cover.src}}" alt="{{item.cover.alt}}">
-    {% else %}<span>{{item.title}}</span>{% endif %}
-  </div>
-  <div class="between"><h3>{{item.title}}</h3><span>{{item.category}}</span></div>
-  <p>{{item.summary}}</p>
-</a>
+<a class="folio f-{{item.slug}}" data-filter="{{item.category}}" href="{{item.get_absolute_url}}">
+<div class="plate">
+{% if item.slug in editions %}<img src="{{item.cover.src}}" alt="{{item.cover.alt}}" {% if not first %}loading="lazy"{% endif %}><img class="alternate" loading="lazy" src="/static/work/{{item.slug}}-source.webp" alt="Original {{item.title}} interface">
+{% elif item.cover %}<img loading="lazy" src="{{item.cover.src}}" alt="{{item.cover.alt}}">{% else %}{{item.title}}{% endif %}
+<span>{% include 'arrow.html' %}</span>
+</div>
+<div class="between"><h3>{{item.title}}</h3><small>{{item.category}}</small></div>
+{% if item.slug in editions %}<p>Open-source adaptation</p>{% endif %}</a>

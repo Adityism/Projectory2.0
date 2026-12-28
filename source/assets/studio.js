@@ -123,7 +123,7 @@ if ($(".zoom")) {
       if (e.key === "ArrowRight") slide(n + 1);
     }
   });
-  slide(0);
+  slide(Number($(".viewer").dataset.index) || 0);
 }
 if ($("#enquiry")) {
   const form = $("#enquiry"),
@@ -142,37 +142,6 @@ if ($("#enquiry")) {
   }, true);
   if (!form.hasAttribute("data-delivery")) form.addEventListener("submit", () => form.querySelector(".btn").disabled = true);
   window.addEventListener("pageshow", () => form.querySelector(".btn").disabled = false);
-}
-if ($(".capture")) {
-  const capture = $(".capture"), img = $(".capture img"), box = $("#full-capture");
-  const buttons = all("button[data-show]");
-  function display(button) {
-    const slide = button.dataset.show;
-    capture.dataset.slide = slide;
-    img.src = "/static/work/" + slide + ".webp";
-    buttons.forEach((b) => b.setAttribute("aria-pressed", b === button));
-    all("[data-description]").forEach((el) => {
-      el.hidden = el.dataset.description !== slide;
-      if (!el.hidden) img.alt = el.textContent;
-    });
-  }
-  buttons.forEach((button,i) => {
-    button.onclick = () => display(button);
-    button.onkeydown = (e) => {
-      if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
-      e.preventDefault();
-      const next = buttons[(i+(e.key==="ArrowRight"?1:buttons.length-1))%buttons.length];
-      next.focus();
-      display(next);
-    };
-  });
-  capture.onclick = $(".enlarge").onclick = () => {
-    const full = box.querySelector("img");
-    full.src = img.src;
-    full.alt = img.alt;
-    box.showModal();
-    box.scrollTo(0, 0);
-  };
 }
 if (location.pathname === "/" || location.pathname === "/index.html") {
   const legacy = new Map([

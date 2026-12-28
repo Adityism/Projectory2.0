@@ -1,0 +1,1 @@
+<div class="journal">{% for item in items %}<a class="story" data-filter="{{item.category}}" href="{{item.get_absolute_url}}">{% include 'art.html' %}<small>{{item.category}}</small><h3>{{item.title}} {% include "arrow.html" %}</h3></a>{% endfor %}</div>

@@ -1,0 +1,5 @@
+{% regroup nav_services by category as groups %}
+<div class="capabilities">
+<div class="disciplines">{% for group in groups %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" aria-controls="discipline-{{forloop.counter}}">{{group.grouper}}{% if group.grouper == 'Growth' %} &amp; SEO{% endif %}<span>↘</span></button>{% endfor %}</div>
+<div>{% for group in groups %}<div class="discipline" id="discipline-{{forloop.counter}}" {% if not forloop.first %}hidden{% endif %}>{% include 'demo.html' with group=group.grouper %}<div class="specialties">{% for item in group.list %}<a href="{{item.get_absolute_url}}">{{item.title}} {% include 'arrow.html' %}</a>{% endfor %}</div></div>{% endfor %}</div>
+</div>

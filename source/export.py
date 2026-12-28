@@ -59,7 +59,7 @@ def export(tmp):
     write("/404.html",request("/404.html",404))
     shutil.copyfile(stage/"terms/index.html",stage/"tnc.html")
     for asset in (ROOT/"assets").rglob("*"):
-        if asset.is_file() and asset.suffix in {".css",".js",".png",".woff2",".txt",".webp",".svg"}:
+        if asset.is_file() and asset.suffix in {".html",".css",".js",".png",".woff2",".txt",".webp",".svg"}:
             target=stage/"static"/asset.relative_to(ROOT/"assets")
             target.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(asset,target)

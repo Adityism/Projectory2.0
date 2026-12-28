@@ -1,0 +1,16 @@
+<div class="wide-photo"><img src="/static/work/{% if section == 'about' %}office{% else %}desk{% endif %}.webp" alt=""></div>
+{% if section == 'about' %}
+<section class="chapter split"><h2>One team, from brief to launch.</h2><div><p>Say you run a repair business. Someone searches for a technician, opens your site and taps a phone number. What happens if nobody picks up?</p><p>That’s where our work begins. We look at the whole enquiry, from the words on the search page to the reminder that gets someone called back.</p><a class="link" href="/work/agra-diesel/">Explore Agra Diesel {% include "arrow.html" %}</a></div></section>
+<section class="chapter"><h2>Working with us</h2>
+<div class="process">
+<details open><summary>01 &nbsp; The first conversation</summary><p>We start with a recent sale or a lost enquiry. We map it together, agree what needs to improve and turn that into a brief with milestones and a named contact.</p></details>
+<details><summary>02 &nbsp; The first screen</summary><p>We prototype the most important customer action first. You can test the wording and layout on your own phone before we build the rest.</p></details>
+<details><summary>03 &nbsp; Building together</summary><p>Our designers and developers share working pages for review. We check mobile layouts, search previews and the handoff to your team.</p></details>
+<details><summary>04 &nbsp; After launch</summary><p>We walk your team through updates, agree who handles support and check that enquiries reach the right person.</p></details></div></section>
+<div class="chapter between"><h2>Join the team</h2><a class="link" href="/careers/">Open roles {% include "arrow.html" %}</a></div>
+{% else %}
+<section class="chapter jobs"><h2>Open roles</h2>
+<details open><summary>Sales Executive</summary><p>Speak with founders and business owners about their website, software and marketing needs. You’ll qualify enquiries, run discovery calls and keep track of proposals through to a decision.</p><p>Tell us about a sale you helped close and the question that made the difference.</p><a class="link" href="mailto:contact@projectory.in?subject=Application%20-%20Sales%20Executive">Apply by email {% include "arrow.html" %}</a></details>
+<details><summary>Business Development Executive</summary><p>Find businesses that could use our services, research their customer experience and start relevant conversations. You’ll also develop referral partnerships and prepare briefs with the delivery team.</p><p>Share one business you would approach and how you would introduce Projectory.</p><a class="link" href="mailto:contact@projectory.in?subject=Application%20-%20Business%20Development%20Executive">Apply by email {% include "arrow.html" %}</a></details>
+<p>Send your CV or LinkedIn profile to <a class="link" href="mailto:contact@projectory.in">contact@projectory.in</a> with the role in the subject line. Please leave out identification documents and banking details.</p></section>
+{% endif %}

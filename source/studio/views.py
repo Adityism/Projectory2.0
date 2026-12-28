@@ -14,6 +14,7 @@ from django.utils import timezone
 from django.utils.feedgenerator import Rss201rev2Feed
 from django.views.decorators.cache import never_cache
 
+from .editions import slugs
 from .forms import Brief
 from .models import Entry, Lead, Notice, Slot, Testimonial, Visit
 
@@ -70,11 +71,11 @@ heads = {
     ),
     "work": (
         "Selected work",
-        "Explore the interfaces, code and decisions behind our software, business websites and automation projects.",
+        "Try our open-source adaptations, then explore earlier builds and research.",
     ),
     "services": (
         "Services",
-        "From brand design to the systems behind a sale. Choose a service to see what we deliver and how we work.",
+        "Choose a service to see what we make and try it for yourself.",
     ),
     "labs": (
         "Labs",
@@ -82,11 +83,12 @@ heads = {
     ),
     "insights": (
         "Insights",
-        "Field notes from designing products, running experiments and working with business teams.",
+        "The decisions behind our work, from a single line of copy to a new piece of software.",
     ),
+    "careers": ("Careers", "Help us find new clients and shape the projects we take on."),
     "about": (
         "About us",
-        "Projectory Labs is an independent team in India working with founders and businesses around the world.",
+        "We’re Projectory Labs. Designers, developers and marketers working together from the first sketch to the first enquiry.",
     ),
     "contact": (
         "Start a project",
@@ -128,9 +130,10 @@ def page(request, section="home", slug=None):
         title=title,
         description=desc,
         items=entries(section),
-        feature=entries("work").filter(slug="recall").first() if section=="home" else None,
-        work=entries("work").exclude(slug="recall")[:3],
-        work_count=entries("work").count() if section=="home" else 0,
+        editions=slugs,
+        highlights=entries("work").filter(slug__in=slugs[:3]),
+        work=entries("work").filter(slug__in=slugs[3:]),
+        preview=entries("work").filter(slug="recall").first(),
         articles=entries("insights")[:3],
         quotes=Testimonial.objects.filter(approved=True),
         receipt=request.session.get("receipt"),

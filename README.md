@@ -1,6 +1,6 @@
 # Projectory Labs
 
-The production site at https://www.projectorylabs.in runs as static pages. Vercel serves only the committed public directory. It contains the homepage, service pages, six Projectory editions and five earlier projects, Labs, Insights, enquiry form, legal pages, sitemap, RSS feed and 404. The existing /tnc.html URL also works.
+The production site at https://www.projectorylabs.in runs as static pages. Vercel serves only the committed public directory. It contains the homepage, service pages, six Projectory editions and four earlier projects, Labs, Insights, enquiry form, legal pages, sitemap, RSS feed and 404. The existing /tnc.html URL also works.
 
 ## Updating the site
 
@@ -30,7 +30,7 @@ Keep production credentials and lead data outside this repository. To revert the
 
 ## Projectory editions
 
-The six interactive apps under source/assets/studies mirror the public/projectory modules in https://github.com/Adityism/projectory-source-archives at bcb62e2. The source ZIPs retain upstream licences. Each case study links to the original project, the custom ZIP and the sample feature. The modules have no live account integration. Refresh screenshots with node source/tools/studies.cjs after starting the static server. Pass an output directory as the second argument to save PNGs.
+The six interactive apps under source/assets/studies extend the public/projectory modules in https://github.com/Adityism/projectory-source-archives at bcb62e2. The source ZIPs retain upstream licences. Source references are kept in source/studio/editions.py. The public site links to interactive features. Chronex and InstaAuto have since been revised for the site. The modules have no live account integration. Refresh screenshots with node source/tools/studies.cjs after starting the static server. Pass an output directory as the second argument to save PNGs.
 
 Custom screens were captured from those modules. Original comparison images for Forward, Chronex, InstaAuto and Pocketwatch were captured from their public demos. FreeFrame and Tallyo comparison images come from the upstream repositories (docs/images/review-player.png and docs/screenshots/editor.png). Product names and images are used for reference. Module photography sources and font notices are bundled with each module.
 
@@ -44,3 +44,8 @@ Additional photography from Unsplash under https://unsplash.com/license
 - road https://images.unsplash.com/photo-1500530855697-b586d89ba3ee
 - desk https://images.unsplash.com/photo-1497215728101-856f4ea42174
 - camera https://images.unsplash.com/photo-1516035069371-29a1b244cc32
+- edits https://images.unsplash.com/photo-1523726491678-bf852e717f6a
+- deskwork https://images.unsplash.com/photo-1516321318423-f06f85e504b3
+- index https://images.unsplash.com/photo-1516979187457-637abb4f9353
+- sales https://images.unsplash.com/photo-1497366858526-0766cadbe8fa
+- catalogue https://images.unsplash.com/photo-1502920917128-1aa500764cbd

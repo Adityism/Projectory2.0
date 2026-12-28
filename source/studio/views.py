@@ -1,5 +1,4 @@
 import hashlib
-import json
 import logging
 import mimetypes
 from xml.sax.saxutils import escape
@@ -15,6 +14,7 @@ from django.utils.feedgenerator import Rss201rev2Feed
 from django.views.decorators.cache import never_cache
 
 from .editions import slugs
+from .seo import metadata
 from .forms import Brief
 from .models import Entry, Lead, Notice, Slot, Testimonial, Visit
 
@@ -66,16 +66,16 @@ def metrics(get_response):
 
 heads = {
     "home": (
-        "Digital agency for design, software, SEO & automation",
-        "Projectory Labs designs websites, builds software and automates business operations for companies in India and around the world.",
+        "Website development, custom software, SEO & automation",
+        "Projectory Labs is a digital agency in India specialising in website development, custom software, SEO, social media and business automation.",
     ),
     "work": (
         "Selected work",
-        "Try our open-source adaptations, then explore earlier builds and research.",
+        "Try a launch calendar, review a photograph or put together an invoice. Each project opens with a closer look at how it works.",
     ),
     "services": (
         "Services",
-        "Choose a service to see what we make and try it for yourself.",
+        "Explore website design, software development, SEO and business automation. Try the tools to see how each service works.",
     ),
     "labs": (
         "Labs",
@@ -131,8 +131,8 @@ def page(request, section="home", slug=None):
         description=desc,
         items=entries(section),
         editions=slugs,
-        highlights=entries("work").filter(slug__in=slugs[:3]),
-        work=entries("work").filter(slug__in=slugs[3:]),
+        website=entries("work").filter(slug="agra-diesel").first(),
+        work=entries("work").filter(slug__in=["forward","pocketwatch"]),
         preview=entries("work").filter(slug="recall").first(),
         articles=entries("insights")[:3],
         quotes=Testimonial.objects.filter(approved=True),
@@ -148,26 +148,7 @@ def page(request, section="home", slug=None):
         d["links"] = entries("services").filter(attribution=slug)[:3]
     if section == "about":
         d["team"] = entries("about")
-    schema = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Projectory Labs",
-        "url": cfg.ORIGIN,
-        "logo": cfg.ORIGIN + "/static/projectory.svg",
-    }
-    if obj:
-        schema = {
-            "@context": "https://schema.org",
-            "@type": {
-                "services": "Service",
-                "insights": "Article",
-                "labs": "WebApplication",
-            }.get(section, "CreativeWork"),
-            "name": title,
-            "description": desc,
-            "url": cfg.ORIGIN + request.path,
-        }
-    d["schema"] = json.dumps(schema).replace("<", r"\u003c")
+    d["schema"] = metadata(request, section, title, desc, obj, d["items"])
     return render(request, "page.html", d)
 
 
@@ -213,7 +194,7 @@ def contact(request):
     return render(
         request,
         "page.html",
-        dict(section="contact", form=form, title=title, description=desc, exporting=getattr(cfg, "EXPORTING", False)),
+        dict(section="contact", schema=metadata(request, "contact", title, desc), form=form, title=title, description=desc, exporting=getattr(cfg, "EXPORTING", False)),
     )
 
 

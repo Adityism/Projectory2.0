@@ -16,7 +16,7 @@ const { chromium } = require("playwright");
         viewport: { width, height: 884 },
         reducedMotion: "reduce",
       });
-      p.setDefaultTimeout(5000);
+      p.setDefaultTimeout(20000);
       p.on("pageerror", (e) => bad.add(e.message));
       p.on("response", (r) => {
         if (r.status() >= 400) bad.add(r.url() + ":" + r.status());

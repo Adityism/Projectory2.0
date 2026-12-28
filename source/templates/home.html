@@ -1,26 +1,33 @@
 <section class="mast">
 <h1>Websites, software<br>&amp; <em>automation.</em></h1>
-<div><p>We’re Projectory Labs. We design brands, build digital products and help customers find you through search.</p>
+<div><p>Projectory Labs builds online stores, custom software and automated workflows. We help customers find your business through SEO.</p>
 <a class="link" href="/contact/">Start a project {% include "arrow.html" %}</a></div>
 </section>
-<section class="reel" aria-label="Selected work" aria-roledescription="carousel">
+<section class="showcase" aria-label="Selected work">
 <div class="between sectionbar"><h2>Selected work</h2><a href="/work/" class="link">View Work {% include "arrow.html" %}</a></div>
-<div class="stage">
-{% for item in highlights %}<a class="scene scene-{{item.slug}}" href="{{item.get_absolute_url}}" {% if not forloop.first %}hidden{% endif %}>
-<img class="landscape" alt="" {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %} src="/static/{% if item.slug == 'forward' %}studies/forward/photo{% elif item.slug == 'chronex' %}work/road{% else %}studies/freeframe/photo{% endif %}.webp">
-<div class="scene-title"><h3>{{item.title}}</h3><span>{% if item.slug == 'forward' %}Outdoor retail · Trail kit{% elif item.slug == 'chronex' %}Social publishing · Launch calendar{% else %}Creative review · Colour comparison{% endif %}</span></div>
-<img class="interface" alt="{{item.cover.alt}}" src="{{item.cover.src}}" loading="lazy">
-<span class="open-arrow">{% include "arrow.html" %}</span>
-</a>{% endfor %}
-<button class="flip" aria-pressed="false">Show interface</button>
+<div class="switcher">
+<button aria-pressed="true" data-app="chronex">Social calendar</button>
+<button aria-pressed="false" data-app="freeframe">Photo review</button>
+<button aria-pressed="false" data-app="tallyo">Invoicing</button>
 </div>
-<div class="transport"><span aria-live="polite" id="now">{{highlights.0.title}}</span><span class="small">Open-source adaptation</span><div class="marks">{% for item in highlights %}<button aria-label="Show {{item.title}}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div><button aria-label="Previous project" data-step="-1">←</button><button data-step="1" aria-label="Next project">→</button></div>
+<div class="lab-frame">
+<iframe title="Interactive Chronex calendar" src="/static/studies/chronex/index.html"></iframe>
+</div>
+<div class="between caption"><a class="link" href="/work/chronex/">Explore Chronex {% include "arrow.html" %}</a><button data-enlarge>Expand ↗</button></div>
 </section>
 <section class="chapter"><div class="between titleline"><h2>What we do</h2><a href="/services/" class="link">All services {% include "arrow.html" %}</a></div>
 {% include "capabilities.html" %}
 </section>
 <section class="chapter"><div class="between titleline"><h2>More work</h2><a class="link" href="/work/">View Work {% include "arrow.html" %}</a></div>
-<div class="moregrid">{% for item in work %}{% include 'project.html' %}{% endfor %}</div>
+<div class="moregrid">
+{% if website %}<section class="site-view">
+<div class="site-intro"><small>Website development &amp; local SEO</small><h3>{{website.title}}</h3>
+<p>Find a repair service, check the parts and reach the workshop from a phone.</p>
+<a class="link" href="{{website.get_absolute_url}}">Explore website {% include "arrow.html" %}</a></div>
+<div><div class="screen-select">{% for screen in website.shots.all %}<button aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{% cycle "Home" "Services" "Mobile" %}</button>{% endfor %}</div>
+<div class="web-screens">{% for screen in website.shots.all %}<img loading="lazy" src="{{screen.src}}" alt="{{screen.alt}}" {% if not forloop.first %}hidden{% endif %}>{% endfor %}</div></div>
+</section>{% endif %}
+{% for item in work %}{% include 'project.html' %}{% endfor %}</div>
 {% if preview %}<a class="research" href="{{preview.get_absolute_url}}"><span>Research</span> {{preview.title}} · Searching documents by date {% include "arrow.html" %}</a>{% endif %}
 </section>
 <section class="chapter"><div class="between titleline"><h2>Insights</h2><a class="link" href="/insights/">All articles {% include "arrow.html" %}</a></div>

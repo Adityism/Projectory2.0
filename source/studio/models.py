@@ -38,6 +38,12 @@ class Entry(m.Model):
         return "/" + self.section + "/" + self.slug + "/"
 
     @property
+    def artwork(self):
+        return {"brand-voice":"edits", "custom-or-off-the-shelf":"deskwork",
+                "local-search":"city", "recall-policy":"index",
+                "crm-handoff":"sales", "listing-review":"catalogue"}.get(self.slug, "desk")
+
+    @property
     def blocks(self):
         return [
             (s.partition("\n")[0], s.partition("\n")[2])

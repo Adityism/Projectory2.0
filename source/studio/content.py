@@ -77,25 +77,8 @@ A shopper needs to find an item, save it and come back later. The store operator
 What sits behind the storefront
 The React code separates product details, wishlist, cart, checkout and order history. An authentication check precedes protected routes. Administrative views include product editing and order management.
 
-Where to look
-The archived image shows the storefront entry. The source link leads to the application structure. Payment processing and live order fulfilment have not been verified.""",
-    ),
-    (
-        "expenzo",
-        "Expenzo",
-        "Automation",
-        "A review queue for spending categories that need a second look.",
-        "ExpenzoAi",
-        "Finance tool · Archived portfolio capture",
-        [("expensoai", "Expenzo transaction upload and category review")],
-        """The messy part of a statement
-Merchant names on statements are often abbreviated. Similar descriptions can mean different things to different people. A suggested category should be easy to change.
-
-From file to review
-The interface accepts transaction data and shows suggested categories alongside descriptions and amounts. The user can correct the result. The repository describes a feedback mechanism for improving later suggestions.
-
-A useful acceptance test
-Take a small redacted set of familiar transactions. Count how many suggestions need a correction and how long the review takes. Those two measures are more useful to a bookkeeper than a single aggregate score.""",
+Returning to the store
+A wishlist and a basket express different intentions. Someone comparing sizes should be able to save a jacket without adding it to the checkout total. That distinction carries through the two routes.""",
     ),
 ]
 services = [
@@ -127,7 +110,7 @@ services = [
         "website-development",
         "Website development",
         "Engineering",
-        "Give prospective customers a direct route from their first question to an enquiry.",
+        "We design and develop fast, mobile-friendly business websites with search-friendly pages and forms connected to your sales team.",
         "We use customer questions, search terms and your strongest work to decide which pages deserve a place in the navigation.",
         "Design and code come together on one representative page first. Then we roll out the other templates, migrate content and check forms on real devices.",
         "Responsive pages, an editor, redirect map, performance checks and a handover session.",
@@ -185,9 +168,9 @@ services = [
     ),
     (
         "seo",
-        "Search engine optimisation",
+        "Search engine optimisation (SEO)",
         "Growth",
-        "Connect the questions buyers type into search with pages that answer them.",
+        "Our SEO services cover technical audits, local search and landing pages. We track which searches lead to enquiries.",
         "We inspect crawl coverage, existing search queries and how pages turn visits into enquiries. We separate indexing issues from content gaps.",
         "We repair technical issues, assign a purpose to each landing page and improve internal links. Reporting connects search visibility to actions that matter.",
         "A technical audit, prioritised fixes, content briefs and a reporting baseline.",
@@ -259,13 +242,13 @@ services = [
         "business-automation",
         "Business process automation",
         "Automation",
-        "Cut repeated data entry while keeping exceptions visible.",
+        "We automate lead routing, CRM updates and follow-ups across your website, inbox and business software.",
         "We time the work, list its triggers and check which decisions require judgement. A process that changes every week may need simplification first.",
         "We connect the systems, prevent duplicate writes and create a queue for records that need help. A small parallel run catches gaps.",
         "Workflow, exception handling, run logs, operating guide and a before-and-after measurement plan.",
         "How do we estimate savings?",
         "Use task volume, time per task and the proportion that can safely run without intervention. Include review and maintenance costs.",
-        "expenzo",
+        "tallyo",
     ),
     (
         "whatsapp",
@@ -295,14 +278,18 @@ services = [
 articles = [
     (
         "brand-voice",
-        "What your editor keeps cutting",
+        "Teach your social calendar when to stop",
         "Automation",
-        "The most useful input for a publishing workflow is a record of what your editor changes.",
+        "A post can be perfectly on brand and still make a promise the business can’t keep. Here’s how to catch it before it goes live.",
         """Keep the edits
 Pick three published captions. Put each beside the draft your editor received. Underline what changed. Look for small decisions about words, evidence and timing. These are the rules a scheduling tool cannot infer from a colour palette.
 
 Make the rules specific
 Take a repair shop that keeps getting enquiries about response times. A draft says “back up and running in minutes”. The editor replaces it with “send a photo of the nameplate so we can check the part before we leave.” Save that pair as a writing example. It tells the writer which promise to avoid and what to ask for instead.
+
+Who can say “today”?
+At 9 am the workshop has room for two more calls. At 11 am both slots fill. A post promising same-day repairs is due at noon. The wording passed review yesterday, but nobody checked capacity this morning.
+Give the dispatcher one small decision. Before the post goes out, they can confirm availability or choose the version that asks for a fault code. If nobody answers, hold the post. Record who made the call alongside the approved wording.
 
 Build a stop button
 Give each scheduled post an owner, a source for factual details and an expiry date for any offer. When someone changes the copy after approval, return the item to review. Keep a way to pause the entire queue if stock runs out.
@@ -322,6 +309,10 @@ Ask an operator to walk through the last order that needed a correction. Where d
 Try the smallest fix
 If three colleagues use three names for the same stage, a dropdown and a named owner might solve the issue. Try it for a week. If each change still needs to update another system and preserve the old value, investigate a workflow tool or an integration.
 
+Follow a partial refund
+Take an order for four chairs. Two arrive damaged and the buyer agrees to keep the other two. Copy the order to a test sheet. Ask one colleague to start the return and another to update dispatch.
+Now try to answer two questions from the record alone. Which two chairs are on the way back? Has the refund already gone through? If the only way to find out is to read yesterday’s chat, write down the exact information that went missing. Those fields belong in your software brief.
+
 Price the exceptions
 A common mistake is estimating from the smoothest order. Include partial refunds, duplicate contacts, cancellations after dispatch and missing stock. For each exception write down who has the authority to resolve it and what needs to be logged.
 
@@ -340,6 +331,10 @@ Imagine a generator has stopped at a factory in Agra. The caller has the model n
 Check the next action
 If photos help diagnose an issue, offer a messaging link near the phone number. State what to send. If calls are answered during certain hours, show them. Test the links on a phone instead of relying on the desktop preview.
 
+Look for the wrong entrance
+Start a second test from the business listing on Maps. A repair team may visit factories across the city while its registered office accepts no walk-ins. Directions to the office will waste a visitor’s trip. Check that the listing, service area and landing page describe the same arrangement.
+Give a colleague the phone and ask them to arrange the repair. Listen for the first question they have to ask you. Put the answer beside the action where they got stuck.
+
 Trace the enquiry
 Count taps on each action separately. A tap can open a dialler that the visitor closes. Ask the team answering calls to record how many were relevant and what question came first. Compare that log with search queries over the same period.
 
@@ -349,7 +344,7 @@ If people repeatedly ask whether a particular engine is supported, add a short a
     ),
     (
         "recall-policy",
-        "What a forwarded email gets wrong about memory",
+        "When the newest email has the wrong answer",
         "Engineering",
         "A policy change reveals a trap in sorting search results by date.",
         """Write the timeline first
@@ -360,6 +355,10 @@ Keep the date a document was received separate from the date a rule became effec
 
 Test both questions
 Ask “who approves this now?” and “who could approve it on February 20?” in one conversation. A useful system answers Ravi and Maya respectively. Inspect both citations. The document should cover the date in question and come from the right authority.
+
+Test the midnight boundary
+Give the replacement a precise start time of March 1 at midnight in India. Ask who could authorise a payment at 6:29 pm UTC on February 28 in a non-leap year. Then move the timestamp forward one minute. The answers should change from Maya to Ravi.
+Store the timezone with the effective date. Otherwise a test that passes in the office can fail on a server running in UTC, even when the search index contains both policies.
 
 Change the evidence
 Remove the replacement policy and rerun the test. An honest system should explain what it cannot establish. That failure case deserves a place next to the successful example in every release check.""",
@@ -376,6 +375,10 @@ Use a test environment and a mailbox you control. Submit a project brief contain
 Simulate an outage
 Disconnect the test mail transport. A saved enquiry should remain available even when the notification fails. The delivery queue should show what failed and when it will retry. Avoid asking a customer to send the same brief again.
 
+Submit the same brief twice
+Imagine the server saves a lead just as the visitor loses signal. The browser gets no receipt, so the visitor taps Send again. Give the original submission a reference and keep it for the retry. In the sales queue you should see one brief and one follow-up task.
+Now send a different brief from the same email address. That one deserves a separate record. Teams that use the sender’s address as the only duplicate check can quietly lose a second job.
+
 Assign the next step
 Give each record a status, owner and follow-up date. Look at the oldest unassigned record each morning. A dashboard of total leads hides a single unanswered enquiry.
 
@@ -385,14 +388,18 @@ Once the test is finished, remove the record and the messages generated by it. R
     ),
     (
         "listing-review",
-        "Editing a product listing side by side",
+        "One word that changes what you sell",
         "Growth",
-        "A safer way to check generated descriptions before they reach a storefront.",
+        "A water-resistant label and a waterproof bottle are two very different promises. A catalogue review should catch that difference.",
         """Keep the source in view
 A suggested title can read beautifully while changing a pack size. Put the original listing next to the proposed version. Review numbers, materials, compatibility and included accessories first.
 
 Separate claims from style
 Keep a reference sheet for the facts the merchant can support. If a product is described as water resistant, a suggestion to call it waterproof needs evidence. Reject the change until someone verifies the specification.
+
+Count what arrives in the box
+Try a listing that reads “500 ml steel bottle, two lids”. A shorter title, “Steel bottle set of two”, fits the space on the collection page but changes the order a customer expects. Write “500 ml steel bottle with two lids” and move the finish into the colour selector.
+Open the item on a narrow phone, add it to the basket and read the confirmation. Check the quantity in all three places. A correct product description cannot fix an ambiguous order receipt.
 
 Save each comparison
 Save the old and new copy against the same product identifier. Keeping earlier drafts makes it easier to check why a phrase changed and restore useful details after a revision.

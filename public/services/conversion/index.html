@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conversion optimisation — Projectory Labs</title>
+
 <meta name="description" content="Understand why interested visitors stop short of contacting you or completing checkout.">
 <link rel="canonical" href="https://www.projectorylabs.in/services/conversion/">
 <meta property="og:title" content="Conversion optimisation — Projectory Labs">
@@ -12,15 +13,21 @@
 <meta property="og:url" content="https://www.projectorylabs.in/services/conversion/">
 <meta property="og:image" content="https://www.projectorylabs.in/static/social.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/static/mark.svg">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/static/apple.png">
+<meta property="og:site_name" content="Projectory Labs">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Projectory Insights">
 <link rel="preload" href="/static/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/static/studio.css?v=2">
 <link rel="stylesheet" href="/static/edition.css">
-<script src="/static/studio.js?v=3" defer></script>
+<link rel="stylesheet" href="/static/review.css">
+<script defer src="/static/calendar.js"></script>
+<script defer src="/static/review.js"></script>
+<script src="/static/studio.js?v=4" defer></script>
 <script defer src="/static/edition.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Conversion optimisation", "description": "Understand why interested visitors stop short of contacting you or completing checkout.", "url": "https://www.projectorylabs.in/services/conversion/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://www.projectorylabs.in/#agency", "@type": "Organization", "name": "Projectory Labs", "url": "https://www.projectorylabs.in/", "logo": "https://www.projectorylabs.in/static/apple.png", "email": "contact@projectory.in", "areaServed": "Worldwide", "sameAs": ["https://www.linkedin.com/company/buildwithprojectory", "https://instagram.com/projectory.in"]}, {"@id": "https://www.projectorylabs.in/#site", "@type": "WebSite", "url": "https://www.projectorylabs.in/", "name": "Projectory Labs", "publisher": {"@id": "https://www.projectorylabs.in/#agency"}}, {"@id": "https://www.projectorylabs.in/services/conversion/#page", "@type": "WebPage", "url": "https://www.projectorylabs.in/services/conversion/", "name": "Conversion optimisation", "description": "Understand why interested visitors stop short of contacting you or completing checkout.", "isPartOf": {"@id": "https://www.projectorylabs.in/#site"}, "inLanguage": "en", "publisher": {"@id": "https://www.projectorylabs.in/#agency"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.projectorylabs.in/"}, {"@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.projectorylabs.in/services/"}, {"@type": "ListItem", "position": 3, "name": "Conversion optimisation", "item": "https://www.projectorylabs.in/services/conversion/"}]}, "mainEntity": {"@type": "Service", "url": "https://www.projectorylabs.in/services/conversion/", "name": "Conversion optimisation", "description": "Understand why interested visitors stop short of contacting you or completing checkout.", "provider": {"@id": "https://www.projectorylabs.in/#agency"}, "serviceType": "Conversion optimisation", "areaServed": "Worldwide"}}]}</script>
 
 <script defer src="/static/analytics.js"></script>
 </head>
@@ -36,7 +43,7 @@
 <a href="/about/" >About</a>
 <a href="/insights/" >Insights</a>
 <a href="/careers/" >Careers</a>
-<div id="mega" hidden><div><b>Design</b><a href="/services/brand-identity/">Brand identity</a><a href="/services/ui-ux-design/">Product &amp; UX design</a></div><div><b>Engineering</b><a href="/services/website-development/">Website development</a><a href="/services/custom-software/">Custom software</a><a href="/services/mobile-apps/">Mobile applications</a><a href="/services/ecommerce/">E-commerce development</a><a href="/services/saas-mvp/">SaaS &amp; MVP development</a></div><div><b>Growth</b><a href="/services/seo/">Search engine optimisation</a><a href="/services/local-seo/">Local SEO</a><a href="/services/content-strategy/">Content strategy</a><a href="/services/conversion/">Conversion optimisation</a></div><div><b>Automation</b><a href="/services/ai-agents/">AI agents</a><a href="/services/social-media-automation/">Social media automation</a><a href="/services/business-automation/">Business process automation</a><a href="/services/whatsapp/">WhatsApp automation</a><a href="/services/crm/">CRM integrations</a></div></div>
+<div id="mega" hidden><div><b>Design</b><a href="/services/brand-identity/">Brand identity</a><a href="/services/ui-ux-design/">Product &amp; UX design</a></div><div><b>Engineering</b><a href="/services/website-development/">Website development</a><a href="/services/custom-software/">Custom software</a><a href="/services/mobile-apps/">Mobile applications</a><a href="/services/ecommerce/">E-commerce development</a><a href="/services/saas-mvp/">SaaS &amp; MVP development</a></div><div><b>Growth</b><a href="/services/seo/">Search engine optimisation (SEO)</a><a href="/services/local-seo/">Local SEO</a><a href="/services/content-strategy/">Content strategy</a><a href="/services/conversion/">Conversion optimisation</a></div><div><b>Automation</b><a href="/services/ai-agents/">AI agents</a><a href="/services/social-media-automation/">Social media automation</a><a href="/services/business-automation/">Business process automation</a><a href="/services/whatsapp/">WhatsApp automation</a><a href="/services/crm/">CRM integrations</a></div></div>
 </nav>
 <a href="/contact/" class="link">Get in touch <svg class="arrow" aria-hidden="true"><use href="#arr"></use></svg>
 </a>
@@ -58,15 +65,14 @@
 <a href="/contact/?interest=Conversion%20optimisation" class="btn">Start a project</a></aside>
 <div><details ><summary>Where we start</summary><p>We trace a single journey from arrival to completion, looking for slow screens, unexpected costs and fields people cannot answer.</p></details><details ><summary>How we work</summary><p>We confirm instrumentation first. Then we test a specific change and track enquiry quality or refunds alongside the headline number.</p></details><details open><summary>What you receive</summary><p>Journey review, event definitions, prioritised experiments and a record of decisions.</p></details><details ><summary>What if we have little traffic?</summary><p>We use interviews and observed task completion until there is enough traffic for a meaningful split test.</p></details></div>
 </div>
-<div class="section"><span class="kicker">Related work</span><div class="related-work"><a class="folio f-forward" data-filter="Commerce" href="/work/forward/">
+<div class="section"><span class="kicker">Related project</span><div class="related-work"><a class="folio f-forward" data-study="forward" data-filter="Commerce" href="/work/forward/">
 <div class="plate">
-<img src="/static/work/forward.webp" alt="Trail kit · Projectory Labs edition" loading="lazy"><img class="alternate" loading="lazy" src="/static/work/forward-source.webp" alt="Original Forward interface">
-
+<img loading="lazy" src="/static/work/forward.webp" alt="Forward · Trail kit">
 <span><svg class="arrow" aria-hidden="true"><use href="#arr"></use></svg>
 </span>
 </div>
 <div class="between"><h3>Forward</h3><small>Commerce</small></div>
-<p>Open-source adaptation</p></a>
+<p>A packing list that changes with the weather, built for an outdoor store.</p></a>
 </div></div>
 
 <a class="section between more" href="/services/ai-agents/"><span>Up next</span><h3>AI agents</h3></a>
@@ -80,6 +86,6 @@
 <div><a href="/"><img class="logo" src="/static/projectory.svg" alt="Projectory Labs"></a><a href="https://www.linkedin.com/company/buildwithprojectory">LinkedIn ↗</a><a href="https://instagram.com/projectory.in">Instagram ↗</a></div>
 <div><b>Studio</b><a href="/work/">Work</a><a href="/about/">About us</a><a href="/careers/">Careers</a><a href="/labs/">Free tools</a><a href="/insights/">Insights</a></div>
 <div><a href="/services/"><b>Services</b></a><a href="/services/brand-identity/">Design</a><a href="/services/custom-software/">Engineering</a><a href="/services/seo/">Growth & SEO</a><a href="/services/business-automation/">Automation</a></div>
-<div><b>Contact</b><a href="/contact/">Project enquiry</a><a href="/contact/#meeting">Request a call</a><a href="https://wa.me/919027107868">WhatsApp ↗</a><a href="tel:+919027107868">+91 90271 07868</a><a href="mailto:contact@projectory.in">contact@projectory.in</a></div></div>
+<div><b>Contact</b><a href="/contact/">Contact us</a><a href="/contact/#meeting">Request a call</a><a href="mailto:contact@projectory.in">contact@projectory.in</a></div></div>
 <div class="legal"><span>© 2025 Projectory Labs</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#main">Back to top ↑</a></div></div></footer>
 </body></html>

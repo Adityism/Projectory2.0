@@ -8,6 +8,11 @@
       "source": "/work/amazon-listing-optimizer/",
       "destination": "/work/",
       "permanent": true
+    },
+    {
+      "source": "/work/expenzo/",
+      "destination": "/work/",
+      "permanent": true
     }
   ],
   "headers": [

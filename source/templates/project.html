@@ -1,8 +1,7 @@
-<a class="folio f-{{item.slug}}" data-filter="{{item.category}}" href="{{item.get_absolute_url}}">
+<a class="folio f-{{item.slug}}" {% if item.slug in editions %}data-study="{{item.slug}}"{% endif %} data-filter="{{item.category}}" href="{{item.get_absolute_url}}">
 <div class="plate">
-{% if item.slug in editions %}<img src="{{item.cover.src}}" alt="{{item.cover.alt}}" {% if not first %}loading="lazy"{% endif %}><img class="alternate" loading="lazy" src="/static/work/{{item.slug}}-source.webp" alt="Original {{item.title}} interface">
-{% elif item.cover %}<img loading="lazy" src="{{item.cover.src}}" alt="{{item.cover.alt}}">{% else %}{{item.title}}{% endif %}
+{% if item.cover %}<img loading="lazy" src="{{item.cover.src}}" alt="{{item.cover.alt}}">{% else %}{{item.title}}{% endif %}
 <span>{% include 'arrow.html' %}</span>
 </div>
 <div class="between"><h3>{{item.title}}</h3><small>{{item.category}}</small></div>
-{% if item.slug in editions %}<p>Open-source adaptation</p>{% endif %}</a>
+<p>{{item.summary}}</p></a>

@@ -8,12 +8,11 @@
 {% if section == 'labs' %}{% include 'tool.html' %}
 {% else %}
 {% if section == 'work' %}
-<p class="note">{{entry.attribution}}</p>
 {% if entry.slug in editions %}
 {% include "workspace.html" with product=entry %}<h2 class="screens">Screen gallery</h2>
 {% endif %}
 {% if entry.cover %}
-<div class="viewer" data-index="{% if entry.slug in editions %}1{% else %}0{% endif %}">
+<div class="viewer" data-index="0">
 <button class="zoom" aria-label="Enlarge screenshot"><img src="{{entry.cover.src}}" alt="{{entry.cover.alt}}"></button>
 <div class="between"><span id="counter">{{entry.cover.alt}}</span>
 {% if entry.shots.count > 1 %}<div class="buttons"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div>{% endif %}</div>
@@ -23,11 +22,11 @@
 {% endif %}
 {% if section == 'services' %}{% if related.slug in editions and entry.slug != 'brand-identity' and entry.slug != 'crm' and entry.slug != 'conversion' and entry.slug != 'business-automation' %}{% include 'workspace.html' with product=related %}{% else %}{% include 'demo.html' with group=entry.category %}{% endif %}{% elif section == 'insights' %}{% include 'art.html' with item=entry %}{% endif %}
 <div class="reading">
-<aside>{% if section == 'work' %}{% if entry.stack %}<div><b>Built with</b><p class="tech">{{entry.stack}}</p></div>{% endif %}{% if entry.repo %}<a class="link" href="{{entry.repo}}">{% if entry.slug in editions %}Custom source ZIP{% else %}View source{% endif %} {% include 'arrow.html' %}</a>{% endif %}{% if entry.link %}<a class="link" href="{{entry.link}}">{% if entry.slug in editions %}Original project{% else %}Open project{% endif %} {% include 'arrow.html' %}</a>{% endif %}{% for s in links %}<a href="{{s.get_absolute_url}}">{{s.title}}</a>{% endfor %}{% endif %}
-<a href="/contact/?interest={{entry.title|urlencode}}" class="btn">Start a project</a>{% if section == 'insights' %}{% include 'examples.html' %}{% endif %}</aside>
-<div>{% for label,text in entry.blocks %}{% if section == 'services' %}<details {% if forloop.counter == 3 %}open{% endif %}><summary>{{label}}</summary><p>{{text}}</p></details>{% else %}<h2>{{label}}</h2><p>{{text|linebreaksbr}}</p>{% endif %}{% endfor %}</div>
+<aside>{% if section == 'work' %}{% if entry.stack %}<div><b>Built with</b><p class="tech">{{entry.stack}}</p></div>{% endif %}{% for s in links %}<a href="{{s.get_absolute_url}}">{{s.title}}</a>{% endfor %}{% endif %}
+<a href="/contact/?interest={{entry.title|urlencode}}" class="btn">Start a project</a>{% if section == 'insights' %}<nav class="contents" aria-label="In this article"><b>In this article</b>{% for label,text in entry.blocks %}<a href="#part-{{forloop.counter}}">{{label}}</a>{% endfor %}</nav>{% include 'examples.html' %}{% endif %}</aside>
+<div>{% for label,text in entry.blocks %}{% if section == 'services' %}<details {% if forloop.counter == 3 %}open{% endif %}><summary>{{label}}</summary><p>{{text}}</p></details>{% else %}<h2 id="part-{{forloop.counter}}">{{label}}</h2><p>{{text|linebreaksbr}}</p>{% endif %}{% endfor %}</div>
 </div>
-{% if related %}<div class="section"><span class="kicker">Related {{related.section}}</span>{% if related.section == 'work' %}<div class="related-work">{% include 'project.html' with item=related %}</div>{% else %}<a class="inline" href="{{related.get_absolute_url}}">{{related.title}}</a>{% endif %}</div>{% endif %}
+{% if related %}<div class="section"><span class="kicker">{% if related.section == "services" %}Related service{% else %}Related project{% endif %}</span>{% if related.section == 'work' %}<div class="related-work">{% include 'project.html' with item=related %}</div>{% else %}<a class="inline" href="{{related.get_absolute_url}}">{{related.title}}</a>{% endif %}</div>{% endif %}
 {% endif %}
 {% with item=entry.next_entry %}{% if item %}<a class="section between more" href="{{item.get_absolute_url}}"><span>Up next</span><h3>{{item.title}}</h3></a>{% endif %}{% endwith %}
 </article>
@@ -35,7 +34,10 @@
 <section class="intro"><h1>{{title}}</h1><p>{{description}}</p></section>
 {% if section == 'work' or section == 'insights' or section == 'services' or section == 'labs' %}
 {% if section != "labs" and section != "services" %}<div id="filters"><button aria-pressed="true">All</button></div>{% endif %}
-{% if section == 'work' %}<div class="portfolio">{% for item in items %}{% include 'project.html' with first=forloop.first %}{% endfor %}</div>
+{% if section == 'work' %}<div class="layouts"><button aria-pressed="true">Gallery</button><button aria-pressed="false">List</button></div><div class="portfolio">{% for item in items %}{% include 'project.html' with first=forloop.first %}{% endfor %}</div>
+<dialog class="peek" aria-label="Project preview">
+<div class="between"><a class="link" href="/work/">Open project {% include "arrow.html" %}</a><button autofocus>Close ×</button></div>
+<div class="preview-content"></div></dialog>
 
 {% elif section == 'insights' %}{% include "journal.html" %}
 {% elif section == 'services' %}{% include "capabilities.html" %}

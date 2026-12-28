@@ -63,6 +63,7 @@ def export(tmp):
             target=stage/"static"/asset.relative_to(ROOT/"assets")
             target.parent.mkdir(exist_ok=True, parents=True)
             shutil.copyfile(asset,target)
+    shutil.copyfile(ROOT/"assets/favicon.ico",stage/"favicon.ico")
     connections.close_all()
     shutil.copytree(stage,OUT,dirs_exist_ok=True)
     print(f"Exported {len(routes)} public routes, 404 and legacy terms")

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>InstaAuto — Projectory Labs</title>
+
 <meta name="description" content="A place to test an Instagram reply before customers see it.">
 <link rel="canonical" href="https://www.projectorylabs.in/work/instaauto/">
 <meta property="og:title" content="InstaAuto — Projectory Labs">
@@ -12,15 +13,21 @@
 <meta property="og:url" content="https://www.projectorylabs.in/work/instaauto/">
 <meta property="og:image" content="https://www.projectorylabs.in/static/work/instaauto.webp">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/static/mark.svg">
+<link rel="icon" href="/static/mark.svg" type="image/svg+xml">
+<link rel="icon" href="/static/favicon.png" sizes="96x96">
+<link rel="apple-touch-icon" href="/static/apple.png">
+<meta property="og:site_name" content="Projectory Labs">
 <link rel="alternate" type="application/rss+xml" href="/feed.xml" title="Projectory Insights">
 <link rel="preload" href="/static/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 
 <link rel="stylesheet" href="/static/studio.css?v=2">
 <link rel="stylesheet" href="/static/edition.css">
-<script src="/static/studio.js?v=3" defer></script>
+<link rel="stylesheet" href="/static/review.css">
+<script defer src="/static/calendar.js"></script>
+<script defer src="/static/review.js"></script>
+<script src="/static/studio.js?v=4" defer></script>
 <script defer src="/static/edition.js"></script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CreativeWork", "name": "InstaAuto", "description": "A place to test an Instagram reply before customers see it.", "url": "https://www.projectorylabs.in/work/instaauto/"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@id": "https://www.projectorylabs.in/#agency", "@type": "Organization", "name": "Projectory Labs", "url": "https://www.projectorylabs.in/", "logo": "https://www.projectorylabs.in/static/apple.png", "email": "contact@projectory.in", "areaServed": "Worldwide", "sameAs": ["https://www.linkedin.com/company/buildwithprojectory", "https://instagram.com/projectory.in"]}, {"@id": "https://www.projectorylabs.in/#site", "@type": "WebSite", "url": "https://www.projectorylabs.in/", "name": "Projectory Labs", "publisher": {"@id": "https://www.projectorylabs.in/#agency"}}, {"@id": "https://www.projectorylabs.in/work/instaauto/#page", "@type": "WebPage", "url": "https://www.projectorylabs.in/work/instaauto/", "name": "InstaAuto", "description": "A place to test an Instagram reply before customers see it.", "isPartOf": {"@id": "https://www.projectorylabs.in/#site"}, "inLanguage": "en", "publisher": {"@id": "https://www.projectorylabs.in/#agency"}, "breadcrumb": {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.projectorylabs.in/"}, {"@type": "ListItem", "position": 2, "name": "Work", "item": "https://www.projectorylabs.in/work/"}, {"@type": "ListItem", "position": 3, "name": "InstaAuto", "item": "https://www.projectorylabs.in/work/instaauto/"}]}, "mainEntity": {"@type": "CreativeWork", "url": "https://www.projectorylabs.in/work/instaauto/", "name": "InstaAuto", "description": "A place to test an Instagram reply before customers see it.", "image": "https://www.projectorylabs.in/static/work/instaauto.webp"}}]}</script>
 
 <script defer src="/static/analytics.js"></script>
 </head>
@@ -36,7 +43,7 @@
 <a href="/about/" >About</a>
 <a href="/insights/" >Insights</a>
 <a href="/careers/" >Careers</a>
-<div id="mega" hidden><div><b>Design</b><a href="/services/brand-identity/">Brand identity</a><a href="/services/ui-ux-design/">Product &amp; UX design</a></div><div><b>Engineering</b><a href="/services/website-development/">Website development</a><a href="/services/custom-software/">Custom software</a><a href="/services/mobile-apps/">Mobile applications</a><a href="/services/ecommerce/">E-commerce development</a><a href="/services/saas-mvp/">SaaS &amp; MVP development</a></div><div><b>Growth</b><a href="/services/seo/">Search engine optimisation</a><a href="/services/local-seo/">Local SEO</a><a href="/services/content-strategy/">Content strategy</a><a href="/services/conversion/">Conversion optimisation</a></div><div><b>Automation</b><a href="/services/ai-agents/">AI agents</a><a href="/services/social-media-automation/">Social media automation</a><a href="/services/business-automation/">Business process automation</a><a href="/services/whatsapp/">WhatsApp automation</a><a href="/services/crm/">CRM integrations</a></div></div>
+<div id="mega" hidden><div><b>Design</b><a href="/services/brand-identity/">Brand identity</a><a href="/services/ui-ux-design/">Product &amp; UX design</a></div><div><b>Engineering</b><a href="/services/website-development/">Website development</a><a href="/services/custom-software/">Custom software</a><a href="/services/mobile-apps/">Mobile applications</a><a href="/services/ecommerce/">E-commerce development</a><a href="/services/saas-mvp/">SaaS &amp; MVP development</a></div><div><b>Growth</b><a href="/services/seo/">Search engine optimisation (SEO)</a><a href="/services/local-seo/">Local SEO</a><a href="/services/content-strategy/">Content strategy</a><a href="/services/conversion/">Conversion optimisation</a></div><div><b>Automation</b><a href="/services/ai-agents/">AI agents</a><a href="/services/social-media-automation/">Social media automation</a><a href="/services/business-automation/">Business process automation</a><a href="/services/whatsapp/">WhatsApp automation</a><a href="/services/crm/">CRM integrations</a></div></div>
 </nav>
 <a href="/contact/" class="link">Get in touch <svg class="arrow" aria-hidden="true"><use href="#arr"></use></svg>
 </a>
@@ -49,35 +56,32 @@
 <h1>InstaAuto</h1><p class="lead">A place to test an Instagram reply before customers see it.</p>
 
 
-<p class="note">Projectory Labs adaptation of ayuuxh2/insta-p8 · MIT licence</p>
 
 <div class="lab-frame">
 <div class="between"><h2>Try it here</h2><button data-enlarge>Expand ↗</button></div>
-<p>Sample data · Changes stay in this tab and reset on reload.</p>
+<p>Try the controls here. Changes stay in this tab until you reload.</p>
 <iframe title="Interactive InstaAuto feature" src="/static/studies/instaauto/index.html"></iframe>
 </div>
 <h2 class="screens">Screen gallery</h2>
 
 
-<div class="viewer" data-index="1">
-<button class="zoom" aria-label="Enlarge screenshot"><img src="/static/work/instaauto.webp" alt="Reply tester · Projectory Labs edition"></button>
-<div class="between"><span id="counter">Reply tester · Projectory Labs edition</span>
+<div class="viewer" data-index="0">
+<button class="zoom" aria-label="Enlarge screenshot"><img src="/static/work/instaauto.webp" alt="InstaAuto · Reply tester"></button>
+<div class="between"><span id="counter">InstaAuto · Reply tester</span>
 <div class="buttons"><button id="prev" aria-label="Previous image">←</button><button id="next" aria-label="Next image">→</button></div></div>
-<div id="thumbs"><button aria-pressed="true"><img src="/static/work/instaauto.webp" alt="Reply tester · Projectory Labs edition"></button><button aria-pressed="false"><img src="/static/work/instaauto-source.webp" alt="Original InstaAuto interface · ayuuxh2/insta-p8"></button></div>
+<div id="thumbs"><button aria-pressed="true"><img src="/static/work/instaauto.webp" alt="InstaAuto · Reply tester"></button><button aria-pressed="false"><img src="/static/work/instaauto-source.webp" alt="InstaAuto · Product overview"></button></div>
 <dialog id="lightbox"><form method="dialog"><button aria-label="Close image">Close ×</button></form><img alt="Expanded screenshot"></dialog>
 </div>
 
 
 <div class="reading">
-<aside><div><b>Built with</b><p class="tech">Next.js, Supabase, JavaScript</p></div><a class="link" href="https://github.com/Adityism/projectory-source-archives/blob/main/InstaAuto.zip">Custom source ZIP <svg class="arrow" aria-hidden="true"><use href="#arr"></use></svg>
-</a><a class="link" href="https://github.com/ayuuxh2/insta-p8">Original project <svg class="arrow" aria-hidden="true"><use href="#arr"></use></svg>
-</a><a href="/services/business-automation/">Business process automation</a><a href="/services/crm/">CRM integrations</a>
+<aside><div><b>Built with</b><p class="tech">Next.js, Supabase, JavaScript</p></div>
 <a href="/contact/?interest=InstaAuto" class="btn">Start a project</a></aside>
-<div><h2>Try reply tester</h2><p>Write a keyword, a reply and a sample comment. Test it once with the keyword and once without.</p><h2>Behind the design</h2><p>The café example lets a marketer see exactly which comment would trigger a message. The test runs without connecting an Instagram account.</p></div>
+<div><h2 id="part-1">Try reply tester</h2><p>Write a keyword, a reply and a sample comment. Test it once with the keyword and once without.</p><h2 id="part-2">Behind the design</h2><p>The photo walk example lets a marketer see exactly which comment would trigger a message. The test runs without connecting an Instagram account.</p></div>
 </div>
 
 
-<a class="section between more" href="/work/pocketwatch/"><span>Up next</span><h3>Pocketwatch</h3></a>
+<a class="section between more" href="/work/bluarmor/"><span>Up next</span><h3>BluArmor</h3></a>
 </article>
 
 </main>
@@ -88,6 +92,6 @@
 <div><a href="/"><img class="logo" src="/static/projectory.svg" alt="Projectory Labs"></a><a href="https://www.linkedin.com/company/buildwithprojectory">LinkedIn ↗</a><a href="https://instagram.com/projectory.in">Instagram ↗</a></div>
 <div><b>Studio</b><a href="/work/">Work</a><a href="/about/">About us</a><a href="/careers/">Careers</a><a href="/labs/">Free tools</a><a href="/insights/">Insights</a></div>
 <div><a href="/services/"><b>Services</b></a><a href="/services/brand-identity/">Design</a><a href="/services/custom-software/">Engineering</a><a href="/services/seo/">Growth & SEO</a><a href="/services/business-automation/">Automation</a></div>
-<div><b>Contact</b><a href="/contact/">Project enquiry</a><a href="/contact/#meeting">Request a call</a><a href="https://wa.me/919027107868">WhatsApp ↗</a><a href="tel:+919027107868">+91 90271 07868</a><a href="mailto:contact@projectory.in">contact@projectory.in</a></div></div>
+<div><b>Contact</b><a href="/contact/">Contact us</a><a href="/contact/#meeting">Request a call</a><a href="mailto:contact@projectory.in">contact@projectory.in</a></div></div>
 <div class="legal"><span>© 2025 Projectory Labs</span><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="#main">Back to top ↑</a></div></div></footer>
 </body></html>

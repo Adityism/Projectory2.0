@@ -36,8 +36,8 @@ class Command(BaseCommand):
                 repo=f"https://github.com/Adityism/projectory-source-archives/blob/main/{name}.zip",
             )
             if new:
-                Shot.objects.create(entry=obj, asset=f"{slug}.webp", alt=f"{feature} · Projectory Labs edition", order=0)
-                Shot.objects.create(entry=obj, asset=f"{slug}-source.webp", alt=f"Original {name} interface · {upstream}", order=1)
+                Shot.objects.create(entry=obj, asset=f"{slug}.webp", alt=f"{name} · {feature}", order=0)
+                Shot.objects.create(entry=obj, asset=f"{slug}-source.webp", alt=f"{name} · Product overview", order=1)
 
         for i, (slug, t, c, s, r, att, shots, body) in enumerate(projects):
             obj, new = create(
@@ -69,8 +69,8 @@ class Command(BaseCommand):
         examples = {
             "brand-identity": "freeframe", "ui-ux-design":"forward", "ecommerce":"forward",
             "custom-software":"tallyo", "mobile-apps":"pocketwatch", "saas-mvp":"chronex",
-            "business-automation":"instaauto", "social-media-automation":"chronex",
-            "content-strategy":"chronex", "conversion":"forward", "crm":"instaauto",
+            "business-automation":"tallyo", "social-media-automation":"chronex",
+            "content-strategy":"chronex", "conversion":"forward", "crm":"chronex",
         }
         for i, (slug, t, c, s, first, how, end, q, a, rel) in enumerate(services):
             create(

@@ -82,7 +82,7 @@ if ($("#filters")) {
     show(new URLSearchParams(location.search).get("category"));
   window.onpopstate();
 }
-all("dialog").forEach((dialog) => {
+all("dialog#lightbox").forEach((dialog) => {
   const img = dialog.querySelector("img");
   const size = document.createElement("button");
   size.type = "button";

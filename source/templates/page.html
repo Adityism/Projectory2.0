@@ -3,8 +3,10 @@
 {% if section == 'home' %}{% include 'home.html' %}
 {% elif entry %}
 <article class="detail">
+{% if section == "services" %}<div class="banner b-{{entry.category|lower}}"><div>{% endif %}
 <a class="kicker" href="/{{section}}/">← {{section|title}} &nbsp; / &nbsp; {{entry.category}}</a>
 <h1>{{entry.title}}</h1><p class="lead">{{entry.summary}}</p>
+{% if section == "services" %}</div>{% include "motif.html" with group=entry.category %}</div>{% endif %}
 {% if section == 'labs' %}{% include 'tool.html' %}
 {% else %}
 {% if section == 'work' %}

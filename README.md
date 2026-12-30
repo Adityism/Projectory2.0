@@ -12,6 +12,12 @@ python source/export.py
 python -m http.server 4117 --bind 127.0.0.1 --directory public
 ```
 
+## Images
+
+Article, About and Careers graphics are drawn by `node source/tools/art.cjs`. Cropped project previews and smaller home page photographs are cut from the originals by `python source/tools/images.py`. Run the matching script after changing a drawing or a source image, then export.
+
+Exported assets carry a release version (`?v=`). vercel.json lets browsers keep versioned files for a year, so always export before committing.
+
 ## Verification
 
 These checks need Playwright for Node and Chromium. The contact test intercepts responses locally. It does not send a live enquiry.

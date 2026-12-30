@@ -1,10 +1,10 @@
 <section class="mast">
 <h1>Websites, software<br>&amp; <em>automation.</em></h1>
 <div><p>Projectory Labs builds online stores, custom software and automated workflows. We help customers find your business through SEO.</p>
-<a class="link" href="/contact/">Start a project {% include "arrow.html" %}</a></div>
+<a class="btn start" href="/contact/">Start a project</a></div>
 </section>
 <section class="showcase" aria-label="Selected work" aria-roledescription="carousel">
-<div class="between sectionbar"><h2>Selected work</h2><a href="/work/" class="link">View Work {% include "arrow.html" %}</a></div>
+<div class="between sectionbar"><h2>Selected work</h2></div>
 <div class="show-window" data-current="chronex">
 <div class="slide-head">
 <div class="slide-info" aria-live="polite" aria-atomic="true"><b>Chronex</b><span>Social calendar</span></div>
@@ -19,17 +19,17 @@
 </div></div>
 <div class="between caption"><a class="link" href="/work/chronex/">Explore Chronex {% include "arrow.html" %}</a>
 <div class="marks"><button aria-label="Show Chronex" aria-pressed="true"></button><button aria-label="Show FreeFrame" aria-pressed="false"></button><button aria-label="Show Tallyo" aria-pressed="false"></button></div>
-<button data-enlarge>Expand ↗</button></div>
+<button data-enlarge>Expand</button></div>
 </section>
 <section class="chapter service-track"><div class="service-pin">
 <div class="between titleline"><h2>What we do</h2><a href="/services/" class="link">All services {% include "arrow.html" %}</a></div>
 {% include "capabilities.html" %}
 </div></section>
-<section class="chapter"><div class="between titleline"><h2>More work</h2><a class="link" href="/work/">View Work {% include "arrow.html" %}</a></div>
+<section class="chapter"><div class="between titleline"><h2>More work</h2><a class="link" href="/work/">View all work {% include "arrow.html" %}</a></div>
 <div class="moregrid">
 {% if forward %}<div class="stage">
 <a class="scene scene-forward" href="{{forward.get_absolute_url}}">
-<img class="landscape" alt="" loading="lazy" src="/static/studies/forward/photo.webp">
+<img class="landscape" alt="" loading="lazy" decoding="async" src="/static/work/trail-1500.webp" srcset="/static/work/trail-800.webp 800w, /static/work/trail-1500.webp 1500w" sizes="(max-width:620px) 100vw, 92vw">
 <div class="scene-title"><h3>Forward</h3><span>Outdoor retail · Trail kit</span></div>
 <img class="interface" alt="{{forward.cover.alt}}" src="{{forward.cover.src}}" loading="lazy">
 <span class="open-arrow">{% include "arrow.html" %}</span></a>

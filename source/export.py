@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
-import os, re, secrets, shutil
+import json, os, re, secrets, shutil
 from hashlib import sha256
 
 ROOT = Path(__file__).resolve().parent
@@ -38,8 +38,10 @@ def export(tmp):
         (stage/file).write_text(request("/"+file))
     sitemap=ElementTree.parse(stage/"sitemap.xml")
     routes=[urlsplit(node.text).path for node in sitemap.findall(".//{*}loc")]
+    # Supporting browsers fetch a page when a visitor points at its link, so it opens at once.
+    prefetch='<script type="speculationrules">'+json.dumps({"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]})+'</script>'
     def write(path,html):
-        html=html.replace('</head>', '<script defer src="/static/analytics.js"></script>\n</head>')
+        html=html.replace('</head>', '<script defer src="/static/analytics.js"></script>\n'+prefetch+'\n</head>')
         if path=="/contact/":
             html=re.sub(r'<input[^>]+name="csrfmiddlewaretoken"[^>]*>', '', html)
             html=html.replace('name="company_url"', 'name="_gotcha"')
@@ -73,9 +75,15 @@ def export(tmp):
             digest.update(path.relative_to(stage).as_posix().encode())
             digest.update(path.read_bytes())
     revision = "?v=" + digest.hexdigest()[:12]
-    local_assets = re.compile(r'((?:src|href)="(?!https?:)[^"?]+?\.(?:webp|css|js|png|svg|woff2|html))(?:\?v=[^"]*)?"')
+    local_assets = re.compile(r'((?:src|href|data-full)="(?!https?:)[^"?]+?\.(?:webp|css|js|png|svg|woff2|html))(?:\?v=[^"]*)?"')
+    responsive = re.compile(r'srcset="[^"]+"')
+    # The font URL in CSS must match the preload in the page, or browsers fetch it twice.
+    css_assets = re.compile(r'url\(([^)"\'?:]+\.(?:webp|svg|woff2))\)')
+    for path in stage.rglob("*.css"):
+        path.write_text(css_assets.sub(lambda m: f"url({m[1]}{revision})", path.read_text()))
     for path in stage.rglob("*.html"):
         html = local_assets.sub(lambda m: m[1] + revision + '"', path.read_text())
+        html = responsive.sub(lambda m: m[0].replace(".webp", ".webp" + revision), html)
         path.write_text(html.replace('data-revision=""', f'data-revision="{revision}"'))
     connections.close_all()
     shutil.copytree(stage,OUT,dirs_exist_ok=True)

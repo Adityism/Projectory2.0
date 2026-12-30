@@ -1,6 +1,6 @@
 <a class="folio f-{{item.slug}}" {% if item.slug in editions %}data-study="{{item.slug}}"{% endif %} data-filter="{{item.category}}" href="{{item.get_absolute_url}}">
 <div class="plate">
-{% if item.cover %}<img loading="lazy" src="{{item.cover.src}}" alt="{{item.cover.alt}}">{% else %}{{item.title}}{% endif %}
+{% if item.cover %}<div class="crop"><img loading="lazy" decoding="async" src="{{item.card}}" data-full="{{item.cover.src}}" alt="{{item.cover.alt}}"></div>{% else %}{{item.title}}{% endif %}
 <span>{% include 'arrow.html' %}</span>
 </div>
 <div class="between"><h3>{{item.title}}</h3><small>{{item.category}}</small></div>

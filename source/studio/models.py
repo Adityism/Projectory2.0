@@ -1,5 +1,6 @@
 import uuid
 
+from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.db import models as m
@@ -39,9 +40,9 @@ class Entry(m.Model):
 
     @property
     def artwork(self):
-        return {"brand-voice":"edits", "custom-or-off-the-shelf":"deskwork",
-                "local-search":"garage", "recall-policy":"records",
-                "crm-handoff":"pipeline", "listing-review":"catalogue"}.get(self.slug, "desk")
+        drawn = ("brand-voice", "custom-or-off-the-shelf", "local-search",
+                 "recall-policy", "crm-handoff", "listing-review")
+        return "art-" + self.slug if self.slug in drawn else "desk"
 
     @property
     def blocks(self):
@@ -54,6 +55,14 @@ class Entry(m.Model):
     @property
     def cover(self):
         return next(iter(self.shots.all()), None)
+
+    @property
+    def card(self):
+        """Cropped preview from tools/images.py, or the full cover for new projects."""
+        name = f"work/card-{self.slug}.webp"
+        if (settings.BASE_DIR / "assets" / name).exists():
+            return "/static/" + name
+        return self.cover.src if self.cover else ""
 
     @property
     def next_entry(self):

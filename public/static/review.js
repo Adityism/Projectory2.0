@@ -36,6 +36,7 @@
        }else{
          const shot=card.querySelector('img').cloneNode()
          shot.loading='eager'
+         shot.src=shot.dataset.full
          box.replaceChildren(shot)
        }
        peek.showModal()
@@ -116,7 +117,7 @@
      catch{window.open(frames.find(f=>!f.hidden).src,'_blank','noopener')}
    }
    document.addEventListener('fullscreenchange',()=>{
-     expand.textContent=document.fullscreenElement?'Close ×':'Expand ↗'
+     expand.textContent=document.fullscreenElement?'Close ×':'Expand'
      frames.forEach(resize)
    })
  }

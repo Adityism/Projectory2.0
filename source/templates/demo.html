@@ -1,8 +1,8 @@
 {% if group == 'Design' %}
-<div class="sample palette"><div class="print"><img loading="lazy" src="/static/work/camera.webp" alt="Camera and lenses"><div><span>Volume 01 &nbsp; / &nbsp; Film</span><strong>After<br>dark.</strong><span>Photography journal</span></div></div>
+<div class="sample palette"><div class="print"><img loading="lazy" src="/static/work/camera-small.webp" alt="Camera and lenses"><div><span>Volume 01 &nbsp; / &nbsp; Film</span><strong>After<br>dark.</strong><span>Photography journal</span></div></div>
 <div class="strip"><span>Try a brand palette</span><div>{% for colour in '123' %}<button aria-label="{% cycle 'Orange and ink' 'Pine and lime' 'Blue and cream' %}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"></button>{% endfor %}</div></div></div>
 {% elif group == 'Engineering' %}
-<div class="sample basket"><div class="cart"><img src="/static/work/watch.webp" alt="White sport watch"><div><small>Sample basket</small><strong>Sport watch</strong><p>Chalk · 42 mm</p><div class="quantity"><button aria-label="Remove one">−</button><output>1</output><button aria-label="Add one">+</button></div></div></div><div class="strip"><span>Try the quantity controls</span><span aria-live="polite">1 item</span></div></div>
+<div class="sample basket"><div class="cart"><img loading="lazy" decoding="async" src="/static/work/watch-small.webp" alt="White sport watch"><div><small>Sample basket</small><strong>Sport watch</strong><p>Chalk · 42 mm</p><div class="quantity"><button aria-label="Remove one">−</button><output>1</output><button aria-label="Add one">+</button></div></div></div><div class="strip"><span>Try the quantity controls</span><span aria-live="polite">1 item</span></div></div>
 {% elif group == 'Growth' %}
 <div class="sample search"><label>Preview a search result<input value="Generator repair in Agra" maxlength="54"></label><div class="result"><small>Agra Diesel Engineering Works</small><strong>Generator repair in Agra</strong><p>Book a service call for diesel generator repairs, parts and maintenance.</p></div></div>
 {% else %}

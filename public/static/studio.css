@@ -1,6 +1,6 @@
 @font-face {
   font-family: Instrument;
-  src: url(instrument-sans.woff2);
+  src: url(instrument-sans.woff2?v=f64a5acf768c);
   font-weight: 400 700;
   font-display: swap;
 }
@@ -1050,7 +1050,7 @@ legend {
   align-items:center;
   padding:5.1% 5%;
   color:#fff;
-  background:#184cdb url(layers.svg) center center/cover no-repeat;
+  background:#184cdb url(layers.svg?v=f64a5acf768c) center center/cover no-repeat;
   border-radius:4px;
 }
 .feature-copy{align-self:start;padding-top:3%}

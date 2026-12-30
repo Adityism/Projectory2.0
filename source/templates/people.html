@@ -1,4 +1,4 @@
-<div class="wide-photo"><img src="/static/work/{% if section == 'about' %}review{% else %}studio{% endif %}.webp" alt=""></div>
+<div class="wide-photo"><picture><source media="(max-width:850px)" srcset="/static/work/art-{{section}}-small.webp"><img src="/static/work/art-{{section}}.webp" alt="{% if section == 'about' %}A local search leads to a phone call, then a call back assigned to the workshop.{% endif %}"></picture></div>
 {% if section == 'about' %}
 <section class="chapter split"><h2>One team, from brief to launch.</h2><div><p>Say you run a repair business. Someone searches for a technician, opens your site and taps a phone number. What happens if nobody picks up?</p><p>That’s where our work begins. We look at the whole enquiry, from the words on the search page to the reminder that gets someone called back.</p><a class="link" href="/work/agra-diesel/">Explore Agra Diesel {% include "arrow.html" %}</a></div></section>
 <section class="chapter"><h2>Working with us</h2>

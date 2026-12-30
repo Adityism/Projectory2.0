@@ -1,4 +1,4 @@
-@font-face{font-family:Instrument;src:url(type.woff2);font-weight:400 700;font-display:swap}
+@font-face{font-family:Instrument;src:url(../../instrument-sans.woff2);font-weight:400 700;font-display:swap}
 *{box-sizing:border-box}body{margin:0;font:500 clamp(16px,1.5vw,24px)/1.38 Instrument,Arial,sans-serif;letter-spacing:-.025em;background:var(--bg,#f1f3f7);color:var(--ink,#171819)}
 main{max-width:1700px;margin:auto;min-height:100vh}header,.row{display:flex;align-items:center;justify-content:space-between;gap:1em}header{padding:1.25em 4%;font-size:1em;border-bottom:1px solid #8885}header b{font-size:1.45em;letter-spacing:-.06em;line-height:1}header span{opacity:.7;margin-right:auto}header strong,small{font:500 .78em/1.4 monospace;letter-spacing:.03em;text-transform:uppercase}
 h1,h2,p{margin:0}h1,h2{font-size:clamp(36px,4.5vw,90px);font-weight:600;letter-spacing:-.06em;line-height:1.03}h2{font-size:1.6em}

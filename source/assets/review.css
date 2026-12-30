@@ -42,7 +42,7 @@
 [data-page=insights] .reading p{line-height:1.58;font-size:clamp(18px,1.38vw,24px)}
 .work-item{position:relative;min-width:0}
 .work-item:has([hidden]){display:none}
-.quick{position:absolute;top:1em;left:1em;border-radius:2em;background:var(--ink);color:#fff;padding:.7em 1em;font-size:clamp(14px,1.05vw,18px);box-shadow:0 3px 12px #0002}
+.quick{position:absolute;top:1em;right:1em;border-radius:2em;background:var(--ink);color:#fff;padding:.7em 1em;font-size:clamp(14px,1.05vw,18px);box-shadow:0 3px 12px #0002}
 .quick:hover,.quick:focus-visible{background:#b73511}
 .compact .quick{top:50%;transform:translateY(-50%);right:0;left:auto}
 .compact .folio{padding-right:7em!important}
@@ -55,7 +55,7 @@
 .compact .folio{padding-right:0!important}
 .compact h3{padding-right:4em;overflow-wrap:anywhere;font-size:19px}
 .compact .plate span{display:none}
-.quick{left:.6em;top:.6em}
+.quick{right:.6em;top:.6em}
 }
 
 /* Centre the navigation independently of the wordmark and contact link. */
@@ -72,7 +72,7 @@
  .head .link{padding:.76em 1em}
 }
 #header{box-shadow:0 1px transparent}
-.mast h1{letter-spacing:-.064em}
+.mast h1{letter-spacing:-.052em}
 .showcase{background:var(--paper)}
 .show-window{overflow:hidden;border-radius:12px;background:#103c33;color:white;transition:background-color .3s}
 .show-window[data-current=freeframe]{background:#151518}
@@ -80,7 +80,7 @@
 .slide-head,.slide-controls,.slide-info{display:flex;align-items:center}
 .slide-head{justify-content:space-between;gap:.6em;margin:0 4%;padding:1.35em 0;border-bottom:1px solid #fff4}
 .slide-info{gap:1.1em}
-.slide-info b{font-size:clamp(24px,2.2vw,39px);letter-spacing:-.055em;line-height:1.1}
+.slide-info b{font-size:clamp(24px,2.2vw,39px);letter-spacing:-.04em;line-height:1.1}
 .slide-info span,.position{font-size:clamp(14px,1.1vw,21px);color:#fff;opacity:.85}
 .slide-info span{border-left:1px solid #fff6;padding-left:1.2em}
 .position{margin-right:.9em;letter-spacing:.03em;font-variant-numeric:tabular-nums}
@@ -123,7 +123,7 @@
 @media(max-width:850px){
  .service-track.sequence .service-pin{top:82px}
  .sequence .disciplines{margin-bottom:.8em}
- .service-pin .specialties{margin-top:.7em;gap:.3em 1em}
+ .service-pin .specialties{margin-top:.7em;gap:.4em}
  .showcase iframe{height:650px}
 }
 @media(max-width:620px){
@@ -148,3 +148,49 @@
 .sequence .discipline{grid-area:1/1;min-width:0}
 .sequence .discipline[hidden]{display:block!important;visibility:hidden;pointer-events:none}
 .caption .marks button{display:flex;align-items:center}
+
+/* One solid call to action; smaller destinations stay quiet. */
+.mast .start{margin-top:1.35em;border-radius:3em;padding:.95em 1.7em;background:var(--accent);color:var(--ink);font-size:clamp(16px,1.2vw,21px);font-weight:600}
+.mast .start:hover{background:var(--ink);color:white}
+.specialties a:hover{background:var(--ink);color:white}
+:root{--accent:#ff602a}
+
+/* Previews are cropped to the part worth reading by tools/images.py. */
+.crop{position:absolute;width:84%;height:84%;overflow:hidden;border-radius:6px;box-shadow:0 15px 36px #18161429;transition:transform .55s}
+.plate .crop img{inset:0;width:100%;height:100%;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}
+
+/* Service pages open on a colour field with a drawing for their discipline. */
+.banner{display:grid;grid-template-columns:1fr minmax(0,31%);gap:5%;align-items:end;border-radius:10px;padding:clamp(24px,3.4vw,64px);margin-bottom:var(--g);min-height:clamp(300px,31vw,560px)}
+.banner>div{display:flex;flex-direction:column;align-self:stretch}
+.banner h1{margin-top:auto;font-size:clamp(46px,6.4vw,118px);overflow-wrap:normal}
+.banner .lead{margin:.9em 0 0;max-width:25em;font-weight:470}
+.banner .kicker:hover{text-decoration:underline;text-underline-offset:.2em}
+.motif{display:block;width:100%;height:auto}
+.b-design{background:#c5c1d8}
+.b-engineering{background:#b3cbed}
+.b-growth{background:#b2d0c5}
+.b-automation{background:#ecb662}
+[data-page=services] .detail{padding-top:clamp(8px,1vw,20px)}
+
+/* Contact */
+.enquiry{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:6%}
+.enquiry .talk{align-self:start;background:var(--accent);border:0;border-radius:10px;padding:clamp(24px,2.8vw,52px);gap:1.2em}
+.talk h2{font-size:clamp(34px,3.7vw,68px)}
+.talk .btn{border-radius:3em}
+.talk .btn:hover{background:white;color:var(--ink)}
+.talk .inline{border-color:currentColor;overflow-wrap:anywhere}
+.talk .inline:hover{color:var(--ink);border-width:2px}
+.talk svg{width:100%;margin-top:clamp(20px,4vw,72px)}
+.wide-photo{border-radius:10px}
+.wide-photo picture{display:block;height:100%}
+@media(max-width:850px){
+ .banner{grid-template-columns:1fr;gap:28px}
+ .banner .kicker{margin-bottom:36px}
+ .motif{width:min(56%,260px);margin-left:auto}
+ .enquiry{grid-template-columns:minmax(0,1fr);gap:44px}
+ .talk svg{max-width:340px;margin-left:auto}
+}
+@media(max-width:620px){
+ .banner h1{font-size:clamp(38px,11.4vw,64px)}
+ .work-item .quick{font-size:13px;padding:.5em .85em}
+}
